@@ -28,7 +28,8 @@ Benefits:
 - intuitive: not many key symbols, and the syntax should be easy to come up with.
 - easy help & contextual help: don't know what a line of text does? Ask the interpreter!
 - different style from script to interactive: script should require full names (i.e. no abbreviations) and aim for readability and maintainability, while the interactive one should focus on providing context help, suggestions, and allowing abbreviations for quick writing - though with abbreviations, in the modern terminals, the tab key allows for quickly writing long names, so that might not be necessary.
-- easy to add commands, providers, etc - i.e. extend the language for new utilities.
+- allow plugins, extendable (with new utilities), customizable: easy to add commands, providers, etc, easy to set defaults, configurations and aliases.
+
 
 ### Mission Tests
 Must provide support for the following:
