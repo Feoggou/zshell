@@ -37,7 +37,6 @@
 #endif //PROJ_LINK_SHARED
 
 #include "zLib/zLib.h"
-#include "zLib/Finder.h"
 
 namespace Zen
 {

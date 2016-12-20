@@ -54,5 +54,6 @@ endif()
 
 add_subdirectory(zLib)
 add_subdirectory(zSearch)
+add_subdirectory(zShell)
 
 # include(CTest)

@@ -12,6 +12,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-add_subdirectory(zShell)
-add_subdirectory(Tests)
-add_subdirectory(czShell)
+InitExe()
+
+list(APPEND G_INCLUDE_DIRS "${CMAKE_SOURCE_DIR}/zShell" "${CMAKE_SOURCE_DIR}/zLib")
+list(APPEND G_LINK_TARGETS zShell zLib)
+
+CreateTests(zShell_)

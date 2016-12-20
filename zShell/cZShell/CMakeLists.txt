@@ -12,9 +12,11 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+project (cZShell VERSION 0.0.0.0)
+
 InitExe()
 
-list(APPEND G_INCLUDE_DIRS "${CMAKE_SOURCE_DIR}/zSearch" "${CMAKE_SOURCE_DIR}/zLib")
-list(APPEND G_LINK_TARGETS zSearch zLib)
+list(APPEND G_INCLUDE_DIRS "${CMAKE_SOURCE_DIR}/zShell" "${CMAKE_SOURCE_DIR}/zLib")
+list(APPEND G_LINK_TARGETS zShell zLib)
 
-CreateTests(zSearch_)
+CreateProject(cZShell)
