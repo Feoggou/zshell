@@ -27,7 +27,7 @@
 
 using namespace Zen;
 
-std::tstring createUniqueName(const std::tstring& base = T("uniqueName_"))
+std::tstring createUniqueName(const std::tstring& base = ZTEXT("uniqueName_"))
 {
 	std::tstring uniqueName = base;
 
@@ -88,7 +88,7 @@ TEST(EmptyDir, RemovedDirDoesNotExist)
 
 TEST(EmptyDir, CreateDirUnicodeName)
 {
-    std::tstring name = createUniqueName(T("temp-şperţ-p"));
+    std::tstring name = createUniqueName(ZTEXT("temp-şperţ-p"));
     
 	ASSERT_NO_THROW(Dir::Create(name));
 }
@@ -96,7 +96,7 @@ TEST(EmptyDir, CreateDirUnicodeName)
 // NOTE: if we can create a directory with a unique name, we can clearly perform other file system operations with paths containing special characters.
 TEST(EmptyDir, CreatedDir_SpecialChars_Exists)
 {
-	std::tstring name = createUniqueName(T("temp-şperţ-p"));
+    std::tstring name = createUniqueName(ZTEXT("temp-şperţ-p"));
 
 	Dir dir = Dir::Create(name);
 	ASSERT_TRUE(dir.Exists());
@@ -140,7 +140,7 @@ TEST(DirPath, DisplayName_WhenPathIsName)
 
 TEST(DISABLED_DirPath, DisplayName_WhenPathIsRelative)
 {
-	std::tstring path = T("a/b/c/");
+    std::tstring path = ZTEXT("a/b/c/");
 	std::tstring name = createUniqueName();
 	path += name;
 

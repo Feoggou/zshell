@@ -62,7 +62,7 @@ inline bool operator==(const Results& lhs, const Results& rhs)
 
     for (int i = 0; i < lhs.size(); ++i)
     {
-        COUT << T("left = ") << lhs[i].fullName << T("; right = ") << rhs[i].fullName << std::endl;
+        COUT << ZTEXT("left = ") << lhs[i].fullName << ZTEXT("; right = ") << rhs[i].fullName << std::endl;
         if (lhs[i].fullName != rhs[i].fullName)
             return false;
     }
@@ -95,7 +95,7 @@ TEST(CaseSearch, EmptyDir)
 
 TEST(TestCurrentDir, FindOneItem)
 {
-    Zen::Results expected = { { std::tstring(T("OneItem")) } };
+    Zen::Results expected = { { std::tstring(ZTEXT("OneItem")) } };
     MockFind finder;
     EXPECT_CALL(finder, DoFind())
             .WillOnce(::testing::Return(expected));

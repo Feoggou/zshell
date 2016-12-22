@@ -41,14 +41,14 @@ macro(_CreateTestProj name fileName)
     SetLinkFlags()
     message(STATUS "building test: ${name}")
     add_executable(${name} ${fileName})
-    target_link_libraries(${name} gmock gmock_main gtest gtest_main zLib ${G_LINK_TARGETS})
+    target_link_libraries(${name} gmock gtest zLib ${G_LINK_TARGETS})
     add_test(NAME ${name} COMMAND ${name})
 endmacro(_CreateTestProj)
 
 macro(CreateTests prefix)
     if ("${PROJ_LIB_TYPES}" STREQUAL "STATIC")
-        list(APPEND G_INCLUDE_DIRS "${GTEST_INCLUDE_DIR}" "${GMOCK_INCLUDE_DIR}")
-        list(APPEND G_LINK_DIRS "${GTEST_LIB_DIR}" "${GMOCK_LIB_DIR}")
+        list(APPEND G_INCLUDE_DIRS "${GTEST_INCLUDE_DIR}" "${GMOCK_INCLUDE_DIR}" "${BOOST_INCLUDE_DIR}")
+        list(APPEND G_LINK_DIRS "${GTEST_LIB_DIR}" "${GMOCK_LIB_DIR}" "${BOOST_LIB_DIR}")
 
         include_directories(${G_INCLUDE_DIRS})
         link_directories(${G_LINK_DIRS})
@@ -73,10 +73,15 @@ macro (CreateProject name)
     elseif(UNIX AND NOT APPLE)
 	set(platformDir "Linux")
     endif()
-    
+
     SetLinkFlags()
 
-    list(APPEND G_INCLUDE_DIRS "${platformDir}" "${PROJECT_BINARY_DIR}/Generated")
+    list(APPEND G_INCLUDE_DIRS "${platformDir}" "${PROJECT_BINARY_DIR}/Generated" "${BOOST_INCLUDE_DIR}")
+    list(APPEND G_LINK_DIRS "${BOOST_LIB_DIR}")
+
+    message(STATUS "Setting include directories for '${name}': ${G_INCLUDE_DIRS}")
+    message(STATUS "Setting link directories for '${name}': ${G_LINK_DIRS}")
+
     include_directories(${G_INCLUDE_DIRS})
     link_directories(${G_LINK_DIRS})
 
@@ -102,15 +107,17 @@ macro (CreateProject name)
             STRING(TOUPPER ${PROJECT_NAME} ucaseProjName)
             add_definitions("-D${ucaseProjName}_EXPORTS")
         endif()
-        
+
         message(STATUS "building ${name} libray as: ${PROJ_LIB_TYPES}")
         add_library(${name} ${PROJ_LIB_TYPES} ${srcFiles} ${todoFile})
-        
+
         if ("${PROJ_LIB_TYPES}" STREQUAL "SHARED")
-            target_link_libraries(${name} ${G_LINK_TARGETS})
+            target_link_libraries(${name} ${G_LINK_TARGETS} ${G_BOOST_LIBRARIES})
+        else()
+            target_link_libraries(${name} ${G_BOOST_LIBRARIES})
         endif()
     else()
-        message(STATUS "building exe ${name}")
+        message(STATUS "building exe ${name} with libraries: ${G_LINK_TARGETS}")
         add_executable(${name} ${srcFiles})
         target_link_libraries(${name} ${G_LINK_TARGETS})
     endif()

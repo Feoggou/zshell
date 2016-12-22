@@ -60,7 +60,7 @@ namespace std
 #define ZEN_TO_TSTRING(number) std::to_string(number);
 
 typedef char    tchar;
-#define T(x)    x
+#define ZTEXT(x)    x
 
 #else
 #error NOT IMPLEMENTED!
