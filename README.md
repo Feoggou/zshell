@@ -23,6 +23,7 @@ Create a cross-platform interpreter with a unified command interface for managin
 Users: Windows & Linux system administrators
 
 Benefits:
+
 * A single language for handling both Windows and Linux (possibly, Solaris also) means less headache when in need to automate OS tasks.
 * A unified command interface means that any kind of command and any utility can be wrapped around the same command interface, which provides familiar syntax for any utility. (e.g. the command "delete" can be used on files, on directories, on processes, etc. with aliases "delete" = "remove")
 * intuitive: not many key symbols, and the syntax should be easy to come up with.
