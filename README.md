@@ -3,9 +3,9 @@ Building a cross-platform search application, based on the in progress cross pla
 
 Objectives:
 
-- Exercise / practice TDD.
-- Learn & understand more of Linux API.
-- Do not use Qt.
+* Exercise / practice TDD.
+* Learn & understand more of Linux API.
+* Do not use Qt.
 
 The objective of this project is not to reach a fully-functional application for possible end users to enjoy.
 
@@ -23,20 +23,19 @@ Create a cross-platform interpreter with a unified command interface for managin
 Users: Windows & Linux system administrators
 
 Benefits:
-- A single language for handling both Windows and Linux (possibly, Solaris also) means less headache when in need to automate OS tasks.
-- A unified command interface means that any kind of command and any utility can be wrapped around the same command interface, which provides familiar syntax for any utility. (e.g. the command "delete" can be used on files, on directories, on processes, etc. with aliases "delete" = "remove")
-- intuitive: not many key symbols, and the syntax should be easy to come up with.
-- easy help & contextual help: don't know what a line of text does? Ask the interpreter!
-- different style from script to interactive: script should require full names (i.e. no abbreviations) and aim for readability and maintainability, while the interactive one should focus on providing context help, suggestions, and allowing abbreviations for quick writing - though with abbreviations, in the modern terminals, the tab key allows for quickly writing long names, so that might not be necessary.
-- allow plugins, extendable (with new utilities), customizable: easy to add commands, providers, etc, easy to set defaults, configurations and aliases.
+* A single language for handling both Windows and Linux (possibly, Solaris also) means less headache when in need to automate OS tasks.
+* A unified command interface means that any kind of command and any utility can be wrapped around the same command interface, which provides familiar syntax for any utility. (e.g. the command "delete" can be used on files, on directories, on processes, etc. with aliases "delete" = "remove")
+* intuitive: not many key symbols, and the syntax should be easy to come up with.
+* easy help & contextual help: don't know what a line of text does? Ask the interpreter!
+* different style from script to interactive: script should require full names (i.e. no abbreviations) and aim for readability and maintainability, while the interactive one should focus on providing context help, suggestions, and allowing abbreviations for quick writing - though with abbreviations, in the modern terminals, the tab key allows for quickly writing long names, so that might not be necessary.
+* allow plugins, extendable (with new utilities), customizable: easy to add commands, providers, etc, easy to set defaults, configurations and aliases.
 
 
 ### Mission Tests
 Must provide support for the following:
 
-- Filesystem
-- Processes & threads
-- File IO
-- strings
-- regular expressions & search
-
+* Filesystem
+* Processes & threads
+* File IO
+* strings
+* regular expressions & search
