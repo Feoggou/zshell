@@ -16,7 +16,11 @@
 
 #include "zShell/zShell.h"
 
+#include <iostream>
+
 int main(int argc, tchar* argv[])
 {
+    std::cout << "mymessage" << std::endl;
+
     return 0;
 }
