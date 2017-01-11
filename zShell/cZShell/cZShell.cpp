@@ -17,10 +17,19 @@
 #include "zShell/zShell.h"
 
 #include <iostream>
+#include <string>
+
+
+void runScript(const char* /*scriptFile*/)
+{
+    std::cout << "mymessage" << std::endl;
+}
 
 int main(int argc, tchar* argv[])
 {
-    std::cout << "mymessage" << std::endl;
+    if (argc == 3 && std::string(argv[1]) == "-s") {
+        runScript(argv[3]);
+    }
 
     return 0;
 }
