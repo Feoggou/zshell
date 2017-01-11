@@ -16,31 +16,18 @@
 
 #pragma once
 
-#if PROJ_LINK_SHARED
-#ifdef ZSHELL_EXPORTS
-#ifdef WIN32
-#define ZSHELL_API __declspec(dllexport)
-#elif defined (__linux__)
-#define ZSHELL_API __attribute__ ((visibility ("default")))
-#endif //WIN32
-#else
-/* if ZSHELL_EXPORTS not defined: */
-#ifdef WIN32
-#define ZSHELL_API __declspec(dllimport)
-#elif defined(__linux__)
-#define ZSHELL_API __attribute__ ((visibility ("default")))
-#endif //WIN32
-#endif //ZSHELL_EXPORTS
-#else
-/*if PROJ_LINK_SHARED is not defined (i.e. building as static lib)*/
-#define ZSHELL_API
-#endif //PROJ_LINK_SHARED
-
 #include "zLib/zLib.h"
 
 namespace Zen
 {
-    class ZSHELL_API ZShell final
+    class IShell
+    {
+    public:
+        virtual std::string readFile(const char* fileName) = 0;
+        virtual void execute(const std::string& scriptContent) = 0;
+    };
+
+    class ZShell final
 	{
     public:
         ZShell();
