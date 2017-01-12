@@ -1,2 +1,2 @@
-print mymessage
+echo mymessage
 

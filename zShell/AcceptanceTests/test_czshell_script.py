@@ -6,15 +6,15 @@ EXE = "./bin/cZShell"
 
 
 class TestCZShell(unittest.TestCase):
-    def test_print(self):
+    def test_echo(self):
 
-        completed_proc = subprocess.run([EXE, "-s", "print.zsh"], stdout=subprocess.PIPE)
+        completed_proc = subprocess.run([EXE, "-s", "echo.zsh"], stdout=subprocess.PIPE)
         actual = completed_proc.stdout.decode("utf-8")
 
         self.assertEqual("mymessage\n", actual)
 
-    def test_printOtherMessage(self):
-        completed_proc = subprocess.run([EXE, "-s", "print_other.zsh"], stdout=subprocess.PIPE)
+    def test_echoOtherMessage(self):
+        completed_proc = subprocess.run([EXE, "-s", "echo_other.zsh"], stdout=subprocess.PIPE)
         actual = completed_proc.stdout.decode("utf-8")
 
         self.assertEqual("other-message\n", actual)

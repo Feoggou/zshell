@@ -52,7 +52,7 @@ TEST(ZShell, readFile)
 
     std::string actual = shell.readFile("print.zsh");
 
-    ASSERT_EQ("print mymessage\n", actual);
+    ASSERT_EQ("echo mymessage\n", actual);
 }
 
 

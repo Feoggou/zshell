@@ -1,2 +1,2 @@
-print other-message
+echo other-message
 
