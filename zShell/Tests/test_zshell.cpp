@@ -50,7 +50,7 @@ TEST(ZShell, readFile)
 {
     Zen::ZShell shell;
 
-    std::string actual = shell.readFile("print.zsh");
+    std::string actual = shell.readFile("echo.zsh");
 
     ASSERT_EQ("echo mymessage\n", actual);
 }
