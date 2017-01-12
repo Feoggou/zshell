@@ -17,14 +17,25 @@
 #include "zShell.h"
 
 #include <fstream>
-#include <iostream>
 
 std::string Zen::ZShell::readFile(const std::string& fileName)
 {
     std::ifstream stream(fileName);
 
     std::string result = { std::istreambuf_iterator<char>(stream), std::istreambuf_iterator<char>() };
-    result.resize(result.size() - 1);
+    result.pop_back(); //last character is an added '\n'
 
     return result;
+}
+
+std::string Zen::ZShell::execute(const std::string& scriptContent)
+{
+    std::string message = scriptContent.substr(std::string("echo ").length());
+    return message;
+}
+
+void Zen::IShell::runScript(const std::string& scriptFile)
+{
+    auto content = readFile(scriptFile);
+    execute(content);
 }

@@ -19,17 +19,11 @@
 
 using ::testing::Return;
 
-void runScript(Zen::IShell& shell, const char* scriptFile)
-{
-    auto content = shell.readFile(scriptFile);
-    shell.execute(content);
-}
-
 class MockShell: public Zen::IShell
 {
 public:
     MOCK_METHOD1(readFile, std::string(const std::string& fileName));
-    MOCK_METHOD1(execute, void(const std::string&));
+    MOCK_METHOD1(execute, std::string(const std::string&));
 };
 
 
@@ -42,7 +36,7 @@ TEST(ZShell, givenFileName_readsAndExecutesScript)
 
     EXPECT_CALL(shell, execute("scriptcontent"));
 
-    runScript(shell, "filename");
+    shell.runScript("filename");
 }
 
 
@@ -53,6 +47,15 @@ TEST(ZShell, readFile)
     std::string actual = shell.readFile("echo.zsh");
 
     ASSERT_EQ("echo mymessage\n", actual);
+}
+
+TEST(ZShell, executeEcho_printsMessageToStdout)
+{
+    Zen::ZShell shell;
+
+    std::string actual = shell.execute("echo message");
+
+    ASSERT_EQ("message", actual);
 }
 
 

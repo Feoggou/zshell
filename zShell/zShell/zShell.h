@@ -24,16 +24,21 @@ namespace Zen
     {
     public:
         virtual std::string readFile(const std::string& fileName) = 0;
-        virtual void execute(const std::string& scriptContent) = 0;
+        virtual std::string execute(const std::string& scriptContent) = 0;
+
+        void runScript(const std::string& scriptFile);
     };
 
+    /* class ZShell
+     * Responsibity: performs the execution of a script given a script file.
+     *               In the future, possibly: also of a line of input from terminal (interactive).
+    */
     class ZShell final: public IShell
 	{
     public:
         ZShell() = default;
 
         std::string readFile(const std::string& fileName) override;
-        void execute(const std::string&) override
-        {}
+        std::string execute(const std::string& scriptContent) override;
 	};
 }

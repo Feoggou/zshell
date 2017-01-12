@@ -20,15 +20,11 @@
 #include <string>
 
 
-void runScript(const char* /*scriptFile*/)
-{
-    std::cout << "mymessage" << std::endl;
-}
-
 int main(int argc, tchar* argv[])
 {
     if (argc == 3 && std::string(argv[1]) == "-s") {
-        runScript(argv[3]);
+        Zen::ZShell shell;
+        shell.runScript(argv[3]);
     }
 
     return 0;
