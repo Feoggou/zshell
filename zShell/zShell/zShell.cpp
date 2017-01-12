@@ -16,5 +16,15 @@
 
 #include "zShell.h"
 
-Zen::ZShell::ZShell()
-{}
+#include <fstream>
+#include <iostream>
+
+std::string Zen::ZShell::readFile(const std::string& fileName)
+{
+    std::ifstream stream(fileName);
+
+    std::string result = { std::istreambuf_iterator<char>(stream), std::istreambuf_iterator<char>() };
+    result.resize(result.size() - 1);
+
+    return result;
+}

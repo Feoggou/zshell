@@ -42,7 +42,7 @@ macro(_CreateTestProj name fileName)
     message(STATUS "building test: ${name}")
     add_executable(${name} ${fileName})
     target_link_libraries(${name} gmock gtest zLib ${G_LINK_TARGETS})
-    add_test(NAME ${name} COMMAND ${name})
+    add_test(NAME ${name} COMMAND ${name} WORKING_DIRECTORY "${CMAKE_BINARY_DIR}/bin" )
 endmacro(_CreateTestProj)
 
 macro(CreateTests prefix)

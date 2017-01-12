@@ -23,13 +23,17 @@ namespace Zen
     class IShell
     {
     public:
-        virtual std::string readFile(const char* fileName) = 0;
+        virtual std::string readFile(const std::string& fileName) = 0;
         virtual void execute(const std::string& scriptContent) = 0;
     };
 
-    class ZShell final
+    class ZShell final: public IShell
 	{
     public:
-        ZShell();
+        ZShell() = default;
+
+        std::string readFile(const std::string& fileName) override;
+        void execute(const std::string&) override
+        {}
 	};
 }

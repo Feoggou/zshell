@@ -28,7 +28,7 @@ void runScript(Zen::IShell& shell, const char* scriptFile)
 class MockShell: public Zen::IShell
 {
 public:
-    MOCK_METHOD1(readFile, std::string(const char* fileName));
+    MOCK_METHOD1(readFile, std::string(const std::string& fileName));
     MOCK_METHOD1(execute, void(const std::string&));
 };
 
@@ -43,6 +43,16 @@ TEST(ZShell, givenFileName_readsAndExecutesScript)
     EXPECT_CALL(shell, execute("scriptcontent"));
 
     runScript(shell, "filename");
+}
+
+
+TEST(ZShell, readFile)
+{
+    Zen::ZShell shell;
+
+    std::string actual = shell.readFile("print.zsh");
+
+    ASSERT_EQ("print mymessage\n", actual);
 }
 
 
