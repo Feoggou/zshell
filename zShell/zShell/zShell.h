@@ -23,8 +23,11 @@ namespace Zen
     class IShell
     {
     public:
+        virtual ~IShell() {}
+
         virtual std::string readFile(const std::string& fileName) = 0;
         virtual std::string execute(const std::string& scriptContent) = 0;
+        virtual void outputToStdout(const std::string& message) = 0;
 
         void runScript(const std::string& scriptFile);
     };
@@ -40,5 +43,6 @@ namespace Zen
 
         std::string readFile(const std::string& fileName) override;
         std::string execute(const std::string& scriptContent) override;
+        void outputToStdout(const std::string& message) override;
 	};
 }

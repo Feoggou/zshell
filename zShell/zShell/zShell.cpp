@@ -17,6 +17,7 @@
 #include "zShell.h"
 
 #include <fstream>
+#include <iostream>
 
 std::string Zen::ZShell::readFile(const std::string& fileName)
 {
@@ -36,6 +37,12 @@ std::string Zen::ZShell::execute(const std::string& scriptContent)
 
 void Zen::IShell::runScript(const std::string& scriptFile)
 {
-    auto content = readFile(scriptFile);
-    execute(content);
+    std::string content = readFile(scriptFile);
+    std::string msg = execute(content);
+    outputToStdout(msg);
+}
+
+void Zen::ZShell::outputToStdout(const std::string &message)
+{
+    std::cout << message;
 }

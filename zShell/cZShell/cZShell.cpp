@@ -24,7 +24,12 @@ int main(int argc, tchar* argv[])
 {
     if (argc == 3 && std::string(argv[1]) == "-s") {
         Zen::ZShell shell;
-        shell.runScript(argv[3]);
+
+        try {
+            shell.runScript(argv[2]);
+        } catch (const std::exception& e) {
+            std::cerr << "EXCEPTION: " << e.what() << std::endl;
+        }
     }
 
     return 0;
