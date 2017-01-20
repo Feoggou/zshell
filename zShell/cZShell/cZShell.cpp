@@ -28,7 +28,8 @@ int main(int argc, tchar* argv[])
         try {
             shell.runScript(argv[2]);
         } catch (const std::exception& e) {
-            std::cerr << "EXCEPTION: " << e.what() << std::endl;
+            std::cerr << e.what() << std::endl;
+            return -1;
         }
     }
 

@@ -28,6 +28,13 @@ class TestCZShell(unittest.TestCase):
     def test_echo_withoutEmptyLine(self):
         self.cZShell_withScript_test("echo_no_empty_line.zsh", "just-one-line\n")
 
+    def test_whenScriptDoesNotExist_OutputToStderr_and_returnNonZero(self):
+        completed_proc = subprocess.run([self.EXE, "-s", "<nonexisting>"], stderr=subprocess.PIPE)
+        errors = completed_proc.stderr.decode("utf-8")
+
+        self.assertEqual("File '<nonexisting>' does not exist\n", errors)
+        self.assertNotEqual(0, completed_proc.returncode);
+
 
 if __name__ == '__main__':
     unittest.main()

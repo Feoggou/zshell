@@ -53,6 +53,13 @@ TEST(ZShell, readFile)
     ASSERT_EQ("echo mymessage", actual);
 }
 
+TEST(ZShell, whenScriptDoesNotExist_readFile_throwsException)
+{
+    Zen::ZShell shell;
+
+    ASSERT_THROW(shell.readFile("<file not existing >"), std::exception);
+}
+
 TEST(ZShell, executeEcho_printsMessageToStdout)
 {
     Zen::ZShell shell;

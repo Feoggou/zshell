@@ -19,10 +19,17 @@
 #include <fstream>
 #include <iostream>
 
+#include <boost/filesystem.hpp>
+
 std::string Zen::ZShell::readFile(const std::string& fileName)
 {
     std::ifstream stream(fileName);
     std::string content, line;
+
+    if (!boost::filesystem::exists(fileName)) {
+        std::string errorMsg = "File '" + fileName + "' does not exist";
+        throw std::runtime_error(errorMsg);
+    }
 
     while (std::getline(stream, line))
         content += line;
