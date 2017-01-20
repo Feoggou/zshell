@@ -35,7 +35,7 @@ std::string Zen::ZShell::execute(const std::string& scriptContent)
     return message;
 }
 
-void Zen::IShell::runScript(const std::string& scriptFile)
+void Zen::Shell::runScript(const std::string& scriptFile)
 {
     std::string content = readFile(scriptFile);
     std::string msg = execute(content);

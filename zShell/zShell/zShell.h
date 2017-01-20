@@ -20,10 +20,10 @@
 
 namespace Zen
 {
-    class IShell
+    class Shell
     {
     public:
-        virtual ~IShell() {}
+        virtual ~Shell() {}
 
         virtual std::string readFile(const std::string& fileName) = 0;
         virtual std::string execute(const std::string& scriptContent) = 0;
@@ -36,7 +36,7 @@ namespace Zen
      * Responsibity: performs the execution of a script given a script file.
      *               In the future, possibly: also of a line of input from terminal (interactive).
     */
-    class ZShell final: public IShell
+    class ZShell final: public Shell
 	{
     public:
         ZShell() = default;

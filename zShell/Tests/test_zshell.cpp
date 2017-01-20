@@ -19,7 +19,7 @@
 
 using ::testing::Return;
 
-class MockShell: public Zen::IShell
+class MockShell: public Zen::Shell
 {
 public:
     MOCK_METHOD1(readFile, std::string(const std::string& fileName));
