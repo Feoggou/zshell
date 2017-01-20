@@ -3,32 +3,27 @@ import subprocess
 import os
 
 
-EXE = "./cZShell"
-
-
 class TestCZShell(unittest.TestCase):
+    EXE = "./cZShell"
+
     @classmethod
     def setUpClass(cls):
         os.chdir("./bin")
         print ("changed dir to bin")
 
+    def cZShell_withScript_test(script: str, expected: str):
+        completed_proc = subprocess.run([EXE, "-s", script], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        actual = completed_proc.stdout.decode("utf-8")
+        errors = completed_proc.stderr.decode("utf-8")
+
+        self.assertIs("", errors)
+        self.assertEqual(expected, actual)
 
     def test_echo(self):
-
-        completed_proc = subprocess.run([EXE, "-s", "echo.zsh"], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-        actual = completed_proc.stdout.decode("utf-8")
-        errors = completed_proc.stderr.decode("utf-8")
-
-        self.assertIs("", errors)
-        self.assertEqual("mymessage\n", actual)
+        cZShell_withScript_test("echo.zsh", "mymessage\n")
 
     def test_echoOtherMessage(self):
-        completed_proc = subprocess.run([EXE, "-s", "echo_other.zsh"], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-        actual = completed_proc.stdout.decode("utf-8")
-        errors = completed_proc.stderr.decode("utf-8")
-
-        self.assertIs("", errors)
-        self.assertEqual("other-message\n", actual)
+        cZShell_withScript_test("echo_other.zsh", "other-message\n")
 
 
 if __name__ == '__main__':

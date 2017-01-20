@@ -18,5 +18,6 @@ add_subdirectory(cZShell)
 
 # TODO: use a GLOB
 file(COPY "AcceptanceTests/test_czshell_script.py" DESTINATION "${CMAKE_BINARY_DIR}")
-file(COPY "AcceptanceTests/echo.zsh" DESTINATION "${CMAKE_BINARY_DIR}/bin")
-file(COPY "AcceptanceTests/echo_other.zsh" DESTINATION "${CMAKE_BINARY_DIR}/bin")
+
+file(GLOB zshellFiles "AcceptanceTests/*.zsh")
+file(COPY ${zshellFiles} DESTINATION "${CMAKE_BINARY_DIR}/bin")
