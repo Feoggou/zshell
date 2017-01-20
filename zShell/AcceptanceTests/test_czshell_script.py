@@ -18,6 +18,7 @@ class TestCZShell(unittest.TestCase):
 
         self.assertIs("", errors)
         self.assertEqual(expected, actual)
+        self.assertEqual(0, completed_proc.returncode);
 
     def test_echo(self):
         self.cZShell_withScript_test("echo.zsh", "mymessage\n")
