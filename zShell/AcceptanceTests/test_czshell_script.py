@@ -25,6 +25,9 @@ class TestCZShell(unittest.TestCase):
     def test_echoOtherMessage(self):
         self.cZShell_withScript_test("echo_other.zsh", "other-message\n")
 
+    def test_echo_withoutEmptyLine(self):
+        self.cZShell_withScript_test("echo_no_empty_line.zsh", "just-one-line\n")
+
 
 if __name__ == '__main__':
     unittest.main()

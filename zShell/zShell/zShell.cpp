@@ -22,11 +22,12 @@
 std::string Zen::ZShell::readFile(const std::string& fileName)
 {
     std::ifstream stream(fileName);
+    std::string content, line;
 
-    std::string result = { std::istreambuf_iterator<char>(stream), std::istreambuf_iterator<char>() };
-    result.pop_back(); //last character is an added '\n'
+    while (std::getline(stream, line))
+        content += line;
 
-    return result;
+    return content;
 }
 
 std::string Zen::ZShell::execute(const std::string& scriptContent)
@@ -44,5 +45,5 @@ void Zen::Shell::runScript(const std::string& scriptFile)
 
 void Zen::ZShell::outputToStdout(const std::string &message)
 {
-    std::cout << message;
+    std::cout << message << std::endl;
 }
