@@ -18,12 +18,16 @@
 #include "zShell/zShell.h"
 
 using ::testing::Return;
+using ::testing::SetArgReferee;
+using ::testing::DoAll;
+using ::testing::_;
+
 
 class MockShell: public Zen::Shell
 {
 public:
     MOCK_METHOD1(readFile, std::string(const std::string& fileName));
-    MOCK_METHOD1(execute, std::string(const std::string&));
+    MOCK_METHOD2(execute, int(const std::string&, std::string&));
     MOCK_METHOD1(outputToStdout, void(const std::string&));
 };
 
@@ -35,8 +39,8 @@ TEST(ZShell, givenFileName_readsAndExecutesScript)
     EXPECT_CALL(shell, readFile("filename"))
             .WillOnce(Return(std::string("scriptcontent")));
 
-    EXPECT_CALL(shell, execute("scriptcontent"))
-            .WillOnce(Return(std::string("message")));
+    EXPECT_CALL(shell, execute("scriptcontent", _))
+            .WillOnce(DoAll(SetArgReferee<1>("message"), Return(0)));
 
     EXPECT_CALL(shell, outputToStdout("message"));
 
@@ -63,10 +67,21 @@ TEST(ZShell, whenScriptDoesNotExist_readFile_throwsException)
 TEST(ZShell, executeEcho_printsMessageToStdout)
 {
     Zen::ZShell shell;
+    std::string actual;
 
-    std::string actual = shell.execute("echo message");
+    shell.execute("echo message", actual);
 
     ASSERT_EQ("message", actual);
+}
+
+TEST(ZShell, executeExit34_returns34)
+{
+    Zen::ZShell shell;
+    std::string stdOutContent;
+
+    int exitCode = shell.execute("exit 34", stdOutContent);
+
+    ASSERT_EQ(34, exitCode);
 }
 
 

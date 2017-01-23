@@ -18,6 +18,7 @@
 
 #include <fstream>
 #include <iostream>
+#include <sstream>
 
 #include <boost/filesystem.hpp>
 
@@ -37,17 +38,35 @@ std::string Zen::ZShell::readFile(const std::string& fileName)
     return content;
 }
 
-std::string Zen::ZShell::execute(const std::string& scriptContent)
+int Zen::ZShell::execute(const std::string& scriptContent, std::string& stdOutContent)
 {
-    std::string message = scriptContent.substr(std::string("echo ").length());
-    return message;
+    std::string echo = "echo";
+
+    if (0 == scriptContent.compare(0, 4, echo)) {
+        stdOutContent = scriptContent.substr(echo.length() + 1);
+    } else {
+        std::string exitCommand;
+        int exitCode = 0;
+        std::istringstream iss(scriptContent);
+
+        iss >> exitCommand;
+        iss >> exitCode;
+
+        return exitCode;
+    }
+
+    return 0;
 }
 
-void Zen::Shell::runScript(const std::string& scriptFile)
+int Zen::Shell::runScript(const std::string& scriptFile)
 {
     std::string content = readFile(scriptFile);
-    std::string msg = execute(content);
-    outputToStdout(msg);
+    std::string stdOutContent;
+
+    int exitCode = execute(content, stdOutContent);
+    outputToStdout(stdOutContent);
+
+    return exitCode;
 }
 
 void Zen::ZShell::outputToStdout(const std::string &message)

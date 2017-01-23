@@ -26,12 +26,10 @@ int main(int argc, tchar* argv[])
         Zen::ZShell shell;
 
         try {
-            shell.runScript(argv[2]);
+            return shell.runScript(argv[2]);
         } catch (const std::exception& e) {
             std::cerr << e.what() << std::endl;
             return -1;
         }
     }
-
-    return 0;
 }

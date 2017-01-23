@@ -20,16 +20,17 @@
 
 namespace Zen
 {
+    //TODO: move abstract class Shell into a separate .h file
     class Shell
     {
     public:
         virtual ~Shell() {}
 
         virtual std::string readFile(const std::string& fileName) = 0;
-        virtual std::string execute(const std::string& scriptContent) = 0;
+        virtual int execute(const std::string& scriptContent, std::string& stdOutContent) = 0;
         virtual void outputToStdout(const std::string& message) = 0;
 
-        void runScript(const std::string& scriptFile);
+        int runScript(const std::string& scriptFile);
     };
 
     /* class ZShell
@@ -42,7 +43,7 @@ namespace Zen
         ZShell() = default;
 
         std::string readFile(const std::string& fileName) override;
-        std::string execute(const std::string& scriptContent) override;
+        int execute(const std::string& scriptContent, std::string& stdOutContent) override;
         void outputToStdout(const std::string& message) override;
 	};
 }
