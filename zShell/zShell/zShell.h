@@ -16,23 +16,12 @@
 
 #pragma once
 
+#include "Shell.h"
+
 #include "zLib/zLib.h"
 
 namespace Zen
 {
-    //TODO: move abstract class Shell into a separate .h file
-    class Shell
-    {
-    public:
-        virtual ~Shell() {}
-
-        virtual std::string readFile(const std::string& fileName) = 0;
-        virtual int execute(const std::string& scriptContent, std::string& stdOutContent) = 0;
-        virtual void outputToStdout(const std::string& message) = 0;
-
-        int runScript(const std::string& scriptFile);
-    };
-
     /* class ZShell
      * Responsibity: performs the execution of a script given a script file.
      *               In the future, possibly: also of a line of input from terminal (interactive).

@@ -22,6 +22,7 @@
 
 #include <boost/filesystem.hpp>
 
+
 std::string Zen::ZShell::readFile(const std::string& fileName)
 {
     std::ifstream stream(fileName);
@@ -56,17 +57,6 @@ int Zen::ZShell::execute(const std::string& scriptContent, std::string& stdOutCo
     }
 
     return 0;
-}
-
-int Zen::Shell::runScript(const std::string& scriptFile)
-{
-    std::string content = readFile(scriptFile);
-    std::string stdOutContent;
-
-    int exitCode = execute(content, stdOutContent);
-    outputToStdout(stdOutContent);
-
-    return exitCode;
 }
 
 void Zen::ZShell::outputToStdout(const std::string &message)
