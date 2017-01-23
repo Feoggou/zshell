@@ -36,11 +36,17 @@ class TestCZShell(unittest.TestCase):
         self.assertEqual("File '<nonexisting>' does not exist\n", errors)
         self.assertNotEqual(0, completed_proc.returncode)
 
-    def test_exit34_returnsExitCode34(self):
+    def test_exit34_returnsExitCode_34(self):
         completed_proc = subprocess.run([self.EXE, "-s", "exit34.zsh"], stderr=subprocess.PIPE)
         errors = completed_proc.stderr.decode("utf-8")
 
         self.assertEqual(34, completed_proc.returncode)
+
+    def test_exit_returnsExitCode_0(self):
+        completed_proc = subprocess.run([self.EXE, "-s", "exit.zsh"], stderr=subprocess.PIPE)
+        errors = completed_proc.stderr.decode("utf-8")
+
+        self.assertEqual(0, completed_proc.returncode)
 
 
 if __name__ == '__main__':
