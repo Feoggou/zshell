@@ -1,0 +1,102 @@
+/*
+*  Copyright 2015 Samuel Ghineț
+*
+*  Licensed under the Apache License, Version 2.0 (the "License");
+*  you may not use this file except in compliance with the License.
+*  You may obtain a copy of the License at
+*
+*      http://www.apache.org/licenses/LICENSE-2.0
+*
+*  Unless required by applicable law or agreed to in writing, software
+*  distributed under the License is distributed on an "AS IS" BASIS,
+*  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+*  See the License for the specific language governing permissions and
+*  limitations under the License.
+*/
+
+#include "zShell/zShell.h"
+
+#include "zShell/Command.h"
+#include "zShell/ConcreteCommandParser.h"
+
+#include "gmock/gmock.h"
+
+using ::testing::Return;
+using ::testing::SetArgReferee;
+using ::testing::DoAll;
+using ::testing::_;
+
+//TODO: REFACTOR
+
+
+TEST(CommandParser, echoMessage_createsCommandEcho)
+{
+    Zen::CommandParserImpl parser;
+    parser.setScriptContent("echo message");
+
+    Zen::Command* cmd = parser.readNext();
+
+    cmd->arguments();
+
+    ASSERT_EQ("message", cmd->arguments());
+    ASSERT_EQ("echo", cmd->name());
+}
+
+TEST(CommandParser, echoMessageWithNewline_createsCommandEchoWithoutNewline)
+{
+    Zen::CommandParserImpl parser;
+    parser.setScriptContent("echo message\n");
+
+    Zen::Command* cmd = parser.readNext();
+
+    ASSERT_EQ("message", cmd->arguments());
+    ASSERT_EQ("echo", cmd->name());
+}
+
+TEST(CommandParser, exit466_createsCommandExit)
+{
+    Zen::CommandParserImpl parser;
+    parser.setScriptContent("exit 466\n");
+
+    Zen::Command* cmd = parser.readNext();
+
+    ASSERT_EQ("466", cmd->arguments());
+    ASSERT_EQ("exit", cmd->name());
+}
+
+TEST(CommandParser, exit_createsCommandExit_withEmptyArgs)
+{
+    Zen::CommandParserImpl parser;
+    parser.setScriptContent("exit");
+
+    Zen::Command* cmd = parser.readNext();
+
+    ASSERT_EQ("", cmd->arguments());
+    ASSERT_EQ("exit", cmd->name());
+}
+
+TEST(CommandParser, canParseTwoCommands_eachOnItsLine)
+{
+    Zen::CommandParserImpl parser;
+    parser.setScriptContent("echo exiting\nexit\n");
+
+    Zen::Command* cmdEcho = parser.readNext();
+    Zen::Command* cmdExit = parser.readNext();
+    Zen::Command* cmdNull = parser.readNext();
+
+    ASSERT_EQ("exiting", cmdEcho->arguments());
+    ASSERT_EQ("echo", cmdEcho->name());
+
+    ASSERT_EQ("", cmdExit->arguments());
+    ASSERT_EQ("exit", cmdExit->name());
+
+    ASSERT_EQ(nullptr, cmdNull);
+}
+
+
+int main(int argc, char* argv[])
+{
+        ::testing::InitGoogleMock(&argc, argv);
+
+        return RUN_ALL_TESTS();
+}

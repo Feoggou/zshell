@@ -15,6 +15,7 @@
 */
 
 #include "zShell/zShell.h"
+#include "zShell/ConcreteCommandParser.h"
 
 #include <iostream>
 #include <string>
@@ -23,7 +24,8 @@
 int main(int argc, tchar* argv[])
 {
     if (argc == 3 && std::string(argv[1]) == "-s") {
-        Zen::ZShell shell;
+        Zen::CommandParserImpl parser;
+        Zen::ZShell shell {parser};
 
         try {
             return shell.runScript(argv[2]);

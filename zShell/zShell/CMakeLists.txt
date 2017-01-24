@@ -14,6 +14,7 @@
 
 project (zShell VERSION 0.0.0.0)
 
+# TODO: rename console project to "zshell" and the library to "libzShell"
 InitLib()
 
 list(APPEND G_INCLUDE_DIRS "${CMAKE_SOURCE_DIR}/zLib")

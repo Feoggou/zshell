@@ -17,8 +17,10 @@
 #pragma once
 
 #include "Shell.h"
-
 #include "zLib/zLib.h"
+
+#include "CommandParser.h"
+
 
 namespace Zen
 {
@@ -29,10 +31,13 @@ namespace Zen
     class ZShell final: public Shell
 	{
     public:
-        ZShell() = default;
+        ZShell(CommandParser& parser);
 
         std::string readFile(const std::string& fileName) override;
         int execute(const std::string& scriptContent, std::string& stdOutContent) override;
         void outputToStdout(const std::string& message) override;
+
+    private:
+        CommandParser& cmdParser;
 	};
 }

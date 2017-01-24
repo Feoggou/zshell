@@ -38,15 +38,20 @@ class TestCZShell(unittest.TestCase):
 
     def test_exit34_returnsExitCode_34(self):
         completed_proc = subprocess.run([self.EXE, "-s", "exit34.zsh"], stderr=subprocess.PIPE)
-        errors = completed_proc.stderr.decode("utf-8")
 
         self.assertEqual(34, completed_proc.returncode)
 
     def test_exit_returnsExitCode_0(self):
         completed_proc = subprocess.run([self.EXE, "-s", "exit.zsh"], stderr=subprocess.PIPE)
-        errors = completed_proc.stderr.decode("utf-8")
 
         self.assertEqual(0, completed_proc.returncode)
+
+    def test_twoCommands_echoAndExit(self):
+        completed_proc = subprocess.run([self.EXE, "-s", "two-commands.zsh"], stdout=subprocess.PIPE)
+        actual = completed_proc.stdout.decode("utf-8")
+
+        self.assertEqual(251, completed_proc.returncode)
+        self.assertEqual("exiting...\n", actual)
 
 
 if __name__ == '__main__':

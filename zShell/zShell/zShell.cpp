@@ -15,6 +15,8 @@
 */
 
 #include "zShell.h"
+#include "ConcreteCommandParser.h"
+#include "Command.h"
 
 #include <fstream>
 #include <iostream>
@@ -33,27 +35,28 @@ std::string Zen::ZShell::readFile(const std::string& fileName)
         throw std::runtime_error(errorMsg);
     }
 
+    //TODO: could use istringstream now.
     while (std::getline(stream, line))
-        content += line;
+        content += line + "\n";
 
     return content;
 }
 
+Zen::ZShell::ZShell(CommandParser& parser)
+    : cmdParser(parser)
+{}
+
 int Zen::ZShell::execute(const std::string& scriptContent, std::string& stdOutContent)
 {
-    std::string echo = "echo";
+    int error = 0;
 
-    if (0 == scriptContent.compare(0, 4, echo)) {
-        stdOutContent = scriptContent.substr(echo.length() + 1);
-    } else {
-        std::string exitCommand;
-        int exitCode = 0;
-        std::istringstream iss(scriptContent);
+    cmdParser.setScriptContent(scriptContent);
 
-        iss >> exitCommand;
-        iss >> exitCode;
+    while (Command* cmd = cmdParser.readNext()) {
+        error = cmd->execute(stdOutContent);
 
-        return exitCode;
+        if (error)
+            return error;
     }
 
     return 0;
@@ -61,5 +64,5 @@ int Zen::ZShell::execute(const std::string& scriptContent, std::string& stdOutCo
 
 void Zen::ZShell::outputToStdout(const std::string &message)
 {
-    std::cout << message << std::endl;
+    std::cout << message;
 }
