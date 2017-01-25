@@ -5,7 +5,8 @@
 #include <string>
 
 namespace Zen {
-// NOTE: Could refactor both Echo and Exit, but these are temporary classes (will be read from a script file)
+// NOTE: Could refactor both Echo and Exit into a 'BaseCommand' abstract class,
+//       but these are temporary classes (will be read from a script file)
 class ExitCommand: public Command
 {
 public:

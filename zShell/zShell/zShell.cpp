@@ -28,16 +28,13 @@
 std::string Zen::ZShell::readFile(const std::string& fileName)
 {
     std::ifstream stream(fileName);
-    std::string content, line;
 
     if (!boost::filesystem::exists(fileName)) {
         std::string errorMsg = "File '" + fileName + "' does not exist";
         throw std::runtime_error(errorMsg);
     }
 
-    //TODO: could use istringstream now.
-    while (std::getline(stream, line))
-        content += line + "\n";
+    std::string content = { std::istreambuf_iterator<char>(stream), std::istreambuf_iterator<char>() };
 
     return content;
 }
@@ -52,11 +49,13 @@ int Zen::ZShell::execute(const std::string& scriptContent, std::string& stdOutCo
 
     cmdParser.setScriptContent(scriptContent);
 
-    while (Command* cmd = cmdParser.readNext()) {
+    while (Command* cmd = cmdParser.readNext())
+    {
         error = cmd->execute(stdOutContent);
 
-        if (error)
+        if (error) {
             return error;
+        }
     }
 
     return 0;

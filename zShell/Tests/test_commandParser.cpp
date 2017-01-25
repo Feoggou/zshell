@@ -26,69 +26,67 @@ using ::testing::SetArgReferee;
 using ::testing::DoAll;
 using ::testing::_;
 
-//TODO: REFACTOR
 
+#define ASSERT_CMD_EQ(cmd, cmdName, cmdArgs) { ASSERT_EQ(cmdName, cmd->name()); ASSERT_EQ(cmdArgs, cmd->arguments()); }
+
+Zen::CommandParserImpl createParser(const std::string& msg)
+{
+    Zen::CommandParserImpl parser;
+    parser.setScriptContent(msg);
+
+    return parser;
+}
+
+/***************************/
 
 TEST(CommandParser, echoMessage_createsCommandEcho)
 {
-    Zen::CommandParserImpl parser;
-    parser.setScriptContent("echo message");
+    auto parser = createParser("echo message");
 
     Zen::Command* cmd = parser.readNext();
 
     cmd->arguments();
 
-    ASSERT_EQ("message", cmd->arguments());
-    ASSERT_EQ("echo", cmd->name());
+    ASSERT_CMD_EQ(cmd, "echo", "message");
 }
 
 TEST(CommandParser, echoMessageWithNewline_createsCommandEchoWithoutNewline)
 {
-    Zen::CommandParserImpl parser;
-    parser.setScriptContent("echo message\n");
+    auto parser = createParser("echo message\n");
 
     Zen::Command* cmd = parser.readNext();
 
-    ASSERT_EQ("message", cmd->arguments());
-    ASSERT_EQ("echo", cmd->name());
+    ASSERT_CMD_EQ(cmd, "echo", "message");
 }
 
 TEST(CommandParser, exit466_createsCommandExit)
 {
-    Zen::CommandParserImpl parser;
-    parser.setScriptContent("exit 466\n");
+    auto parser = createParser("exit 466\n");
 
     Zen::Command* cmd = parser.readNext();
 
-    ASSERT_EQ("466", cmd->arguments());
-    ASSERT_EQ("exit", cmd->name());
+    ASSERT_CMD_EQ(cmd, "exit", "466");
 }
 
 TEST(CommandParser, exit_createsCommandExit_withEmptyArgs)
 {
-    Zen::CommandParserImpl parser;
-    parser.setScriptContent("exit");
+    auto parser = createParser("exit");
 
     Zen::Command* cmd = parser.readNext();
 
-    ASSERT_EQ("", cmd->arguments());
-    ASSERT_EQ("exit", cmd->name());
+    ASSERT_CMD_EQ(cmd, "exit", "");
 }
 
 TEST(CommandParser, canParseTwoCommands_eachOnItsLine)
 {
-    Zen::CommandParserImpl parser;
-    parser.setScriptContent("echo exiting\nexit\n");
+    auto parser = createParser("echo exiting\nexit\n");
 
     Zen::Command* cmdEcho = parser.readNext();
     Zen::Command* cmdExit = parser.readNext();
     Zen::Command* cmdNull = parser.readNext();
 
-    ASSERT_EQ("exiting", cmdEcho->arguments());
-    ASSERT_EQ("echo", cmdEcho->name());
-
-    ASSERT_EQ("", cmdExit->arguments());
-    ASSERT_EQ("exit", cmdExit->name());
+    ASSERT_CMD_EQ(cmdEcho, "echo", "exiting");
+    ASSERT_CMD_EQ(cmdExit, "exit", "");
 
     ASSERT_EQ(nullptr, cmdNull);
 }

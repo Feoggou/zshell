@@ -56,6 +56,16 @@ public:
     MOCK_METHOD1(execute, int(std::string&));
 };
 
+class ZShellTest: public ::testing::Test
+{
+protected:
+    MockParser parser;
+    Zen::ZShell shell { parser };
+    std::string stdOutContent;
+};
+
+/*******************************************/
+
 
 TEST(ZShell, givenFileName_readsAndExecutesScript)
 {
@@ -73,30 +83,20 @@ TEST(ZShell, givenFileName_readsAndExecutesScript)
 }
 
 
-TEST(ZShell, readFile)
+TEST_F(ZShellTest, readFile)
 {
-    Zen::CommandParserImpl parser;
-    Zen::ZShell shell { parser };
-
     std::string actual = shell.readFile("echo.zsh");
 
     ASSERT_EQ("echo mymessage\n\n", actual);
 }
 
-TEST(ZShell, whenScriptDoesNotExist_readFile_throwsException)
+TEST_F(ZShellTest, whenScriptDoesNotExist_readFile_throwsException)
 {
-    Zen::CommandParserImpl parser;
-    Zen::ZShell shell { parser };
-
     ASSERT_THROW(shell.readFile("<file not existing >"), std::exception);
 }
 
-TEST(ZShell, executeEcho_callsParser_executesCommandEcho)
+TEST_F(ZShellTest, executeEcho_callsParser_executesCommandEcho)
 {
-    MockParser parser;
-    Zen::ZShell shell { parser };
-    std::string stdOutContent;
-
     MockCommand echoCmd {"message"};
 
     EXPECT_CALL(parser, readNext())
@@ -109,15 +109,11 @@ TEST(ZShell, executeEcho_callsParser_executesCommandEcho)
     shell.execute("echo message", stdOutContent);
 }
 
-TEST(ZShell, when_haveTwoCommands_callReadNextCommand_thenExecuteEach)
+TEST_F(ZShellTest, when_haveTwoCommands_callReadNextCommand_thenExecuteEach)
 {
-    MockParser cmdParser;
-    Zen::ZShell shell { cmdParser };
-    std::string outContent;
-
     MockCommand echoCmd{"exiting..."}, exitCmd{"-5"};
 
-    EXPECT_CALL(cmdParser, readNext())
+    EXPECT_CALL(parser, readNext())
             .WillOnce(Return(&echoCmd))
             .WillOnce(Return(&exitCmd))
             .WillOnce(Return(nullptr));
@@ -126,18 +122,14 @@ TEST(ZShell, when_haveTwoCommands_callReadNextCommand_thenExecuteEach)
     EXPECT_CALL(echoCmd, execute(_));
     EXPECT_CALL(exitCmd, execute(_));
 
-    shell.execute("<dummy>", outContent);
+    shell.execute("<dummy>", stdOutContent);
 }
 
-TEST(ZShell, when_firstCommandFails_othersAreNotExecuted)
+TEST_F(ZShellTest, when_firstCommandFails_othersAreNotExecuted)
 {
-    MockParser cmdParser;
-    Zen::ZShell shell { cmdParser };
-    std::string outContent;
-
     MockCommand failingCmd{"##??<error>"};
 
-    EXPECT_CALL(cmdParser, readNext())
+    EXPECT_CALL(parser, readNext())
             .Times(1)
             .WillOnce(Return(&failingCmd));
 
@@ -145,7 +137,7 @@ TEST(ZShell, when_firstCommandFails_othersAreNotExecuted)
     EXPECT_CALL(failingCmd, execute(_))
             .WillOnce(Return(-4));
 
-    int result = shell.execute("<dummy>", outContent);
+    int result = shell.execute("<dummy>", stdOutContent);
 
     ASSERT_EQ(-4, result);
 }

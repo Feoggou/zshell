@@ -13,6 +13,10 @@ public:
     Command* readNext() override;
 
 private:
+    bool beginsWithCommand(const std::string& cmdName);
+    std::string readCommandArgs(const std::string& cmdName);
+
+private:
     std::string scriptContent;
 };
 }
