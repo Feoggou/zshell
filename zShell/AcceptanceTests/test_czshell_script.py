@@ -4,7 +4,7 @@ import os
 
 
 class TestCZShell(unittest.TestCase):
-    EXE = "./cZShell"
+    EXE = "./zshell"
 
     @classmethod
     def setUpClass(cls):
