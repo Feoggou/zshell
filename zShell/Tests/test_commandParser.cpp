@@ -27,7 +27,7 @@ using ::testing::DoAll;
 using ::testing::_;
 
 
-#define ASSERT_CMD_EQ(cmd, cmdName, cmdArgs) { ASSERT_EQ(cmdName, cmd->name()); ASSERT_EQ(cmdArgs, cmd->arguments()); }
+#define ASSERT_CMD_EQ(cmd, cmdName, cmdArgs) { ASSERT_NE(cmd, nullptr); ASSERT_EQ(cmdName, cmd->name()); ASSERT_EQ(cmdArgs, cmd->arguments()); }
 
 Zen::CommandParserImpl createParser(const std::string& msg)
 {
@@ -89,6 +89,15 @@ TEST(CommandParser, canParseTwoCommands_eachOnItsLine)
     ASSERT_CMD_EQ(cmdExit, "exit", "");
 
     ASSERT_EQ(nullptr, cmdNull);
+}
+
+TEST(CommandParser, fs_create_createsCommand_FSCreate)
+{
+    auto parser = createParser("fs@create myfile");
+
+    Zen::Command* cmd = parser.readNext();
+
+    ASSERT_CMD_EQ(cmd, "fs@create", "myfile");
 }
 
 

@@ -2,6 +2,7 @@
 
 #include "EchoCommand.h"
 #include "ExitCommand.h"
+#include "CreateCommand.h"
 
 
 std::string Zen::CommandParserImpl::readCommandArgs(const std::string& cmdName)
@@ -27,6 +28,7 @@ Zen::Command *Zen::CommandParserImpl::readNext()
 {
     std::string echo = "echo";
     std::string exit = "exit";
+    std::string create = "fs@create";
 
     std::string arguments;
 
@@ -40,6 +42,12 @@ Zen::Command *Zen::CommandParserImpl::readNext()
     {
         arguments = readCommandArgs(exit);
         return new ExitCommand { arguments };
+    }
+
+    else if (beginsWithCommand(create))
+    {
+        arguments = readCommandArgs(create);
+        return new CreateCommand { arguments };
     }
 
     return nullptr;
