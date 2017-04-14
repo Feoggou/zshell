@@ -3,12 +3,19 @@
 #include "CommandParser.h"
 
 #include <string>
+#include <memory>
 
 
 namespace Zen {
+
+class CommandInterface;
+
+
+//TODO: Consider instead CommandParserImpl<TCommandInterface> with CommandParserImpl<MockCommandInterface>
 class CommandParserImpl final : public CommandParser
 {
 public:
+    CommandParserImpl(std::shared_ptr<CommandInterface> cif = nullptr);
     void setScriptContent(const std::string& content) override { scriptContent = content; }
     Command* readNext() override;
 
@@ -18,5 +25,6 @@ private:
 
 private:
     std::string scriptContent;
+    std::shared_ptr<Zen::CommandInterface> cif;
 };
 }

@@ -1,9 +1,20 @@
 #include "ConcreteCommandParser.h"
 
+#include "ConcreteCommandInterface.h"
+
 #include "EchoCommand.h"
 #include "ExitCommand.h"
 #include "CreateCommand.h"
 
+
+Zen::CommandParserImpl::CommandParserImpl(std::shared_ptr<CommandInterface> cif_)
+    : cif { cif_ }
+{
+    if (!cif)
+    {
+        cif.reset(new Zen::ConcreteCommandInterface);
+    }
+}
 
 std::string Zen::CommandParserImpl::readCommandArgs(const std::string& cmdName)
 {
@@ -26,29 +37,29 @@ bool Zen::CommandParserImpl::beginsWithCommand(const std::string& cmdName)
 
 Zen::Command *Zen::CommandParserImpl::readNext()
 {
-    std::string echo = "echo";
-    std::string exit = "exit";
-    std::string create = "fs@create";
+    if (scriptContent.empty())
+        return nullptr;
 
-    std::string arguments;
+    std::string cmdName = cif->readCommandName(scriptContent);
 
-    if (beginsWithCommand(echo))
+    if (cmdName.empty())
     {
-        arguments = readCommandArgs(echo);
-        return new EchoCommand { arguments };
+        //ATM the only time this happens is: "cmd <args>\n\n\n"
+        return nullptr;
     }
 
-    else if (beginsWithCommand(exit))
-    {
-        arguments = readCommandArgs(exit);
-        return new ExitCommand { arguments };
-    }
+    std::string content = cif->getCommandFile(cmdName);
+    Zen::Command* p = cif->getCommandInterface(content);
 
-    else if (beginsWithCommand(create))
-    {
-        arguments = readCommandArgs(create);
-        return new CreateCommand { arguments };
-    }
+    std::string arguments = cif->readCommandArgs(cmdName, scriptContent);
+    p->setArguments(arguments);
 
-    return nullptr;
+    size_t toErase = cmdName.length() + 1; // 1 = for last '\n'
+
+    if (!arguments.empty())
+        toErase += arguments.length() + 1; //1 = for intermediary ' '
+
+    scriptContent.erase(0, toErase);
+
+    return p;
 }

@@ -17,9 +17,13 @@
 #include "zShell/zShell.h"
 
 #include "zShell/Command.h"
+#include "zShell/CreateCommand.h"
 #include "zShell/ConcreteCommandParser.h"
+#include "zShell/ConcreteCommandInterface.h"
 
 #include "gmock/gmock.h"
+
+#include <memory>
 
 using ::testing::Return;
 using ::testing::SetArgReferee;
@@ -29,9 +33,10 @@ using ::testing::_;
 
 #define ASSERT_CMD_EQ(cmd, cmdName, cmdArgs) { ASSERT_NE(cmd, nullptr); ASSERT_EQ(cmdName, cmd->name()); ASSERT_EQ(cmdArgs, cmd->arguments()); }
 
-Zen::CommandParserImpl createParser(const std::string& msg)
+Zen::CommandParserImpl createParser(const std::string& msg,
+                                    std::shared_ptr<Zen::CommandInterface> cif = std::make_shared<Zen::ConcreteCommandInterface>())
 {
-    Zen::CommandParserImpl parser;
+    Zen::CommandParserImpl parser {cif};
     parser.setScriptContent(msg);
 
     return parser;
@@ -98,6 +103,43 @@ TEST(CommandParser, fs_create_createsCommand_FSCreate)
     Zen::Command* cmd = parser.readNext();
 
     ASSERT_CMD_EQ(cmd, "fs@create", "myfile");
+}
+
+/**************************************************/
+
+class MockCommandInterface: public Zen::CommandInterface
+{
+public:
+    MOCK_METHOD1(readCommandName, std::string(const std::string& line));
+    MOCK_METHOD2(readCommandArgs, std::string(const std::string&, std::string));
+    MOCK_METHOD1(getCommandFile, std::string(const std::string& fileName));
+    MOCK_METHOD1(getCommandInterface, Zen::Command*(const std::string&));
+};
+
+
+TEST(CommandParser, whenHaveCommandCreate_readNext_findsCommandInterface)
+{
+    //a command in the like of "create file" seeks "cif" file and looks up "create"
+    auto cif = std::make_shared<MockCommandInterface>();
+    auto parser = createParser("create myfile", cif);
+
+    Zen::CreateCommand cmd {""};
+
+    EXPECT_CALL(*cif, readCommandName("create myfile"))
+            .WillOnce(Return("create"));
+
+    EXPECT_CALL(*cif, getCommandFile("create"))
+            .WillOnce(Return("content"));
+
+    EXPECT_CALL(*cif, getCommandInterface("content"))
+            .WillOnce(Return(&cmd));
+
+    EXPECT_CALL(*cif, readCommandArgs("create", "create myfile"))
+            .WillOnce(Return("myfile"));
+
+    Zen::Command* actual = parser.readNext();
+
+    ASSERT_EQ(&cmd, actual);
 }
 
 

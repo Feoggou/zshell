@@ -51,6 +51,7 @@ class MockCommand: public Zen::Command
 public:
     MockCommand(const std::string& args) {}
     std::string arguments() const override { return ""; }
+    void setArguments(const std::string&) override { }
     std::string name() const override { return ""; }
 
     MOCK_METHOD1(execute, int(std::string&));

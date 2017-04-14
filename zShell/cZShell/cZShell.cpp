@@ -23,7 +23,8 @@
 
 int main(int argc, tchar* argv[])
 {
-    if (argc == 3 && std::string(argv[1]) == "-s") {
+    if (argc == 3 && std::string(argv[1]) == "-s")
+    {
         Zen::CommandParserImpl parser;
         Zen::ZShell shell {parser};
 

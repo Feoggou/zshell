@@ -16,6 +16,7 @@ public:
 
     int execute(std::string& stdOut) override { stdOut += args + '\n'; return 0; }
     std::string arguments() const override { return args; }
+    void setArguments(const std::string& arguments) override { args = arguments; }
     std::string name() const override { return cmdName; }
 
 private:

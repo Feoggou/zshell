@@ -21,3 +21,4 @@ file(GLOB acceptanceTestFiles "AcceptanceTests/*.py")
 
 file(COPY ${zshellFiles} DESTINATION "${CMAKE_BINARY_DIR}/bin")
 file(COPY ${acceptanceTestFiles} DESTINATION "${CMAKE_BINARY_DIR}")
+file(COPY "ucif" DESTINATION "${CMAKE_BINARY_DIR}")

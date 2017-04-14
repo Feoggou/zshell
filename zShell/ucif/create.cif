@@ -1,0 +1,11 @@
+HELP
+Creates an object. [todo: describe difference between the \
+concept of creating and defining]
+
+SYNTAX
+# TODO: "fs@" here is temporary because we haven't implemented namespace lookup yet
+fs@create $what
+
+PARAMETERS
+$what = the name of the item to create
+
