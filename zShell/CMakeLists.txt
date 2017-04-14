@@ -20,5 +20,6 @@ file(GLOB zshellFiles "AcceptanceTests/*.zsh")
 file(GLOB acceptanceTestFiles "AcceptanceTests/*.py")
 
 file(COPY ${zshellFiles} DESTINATION "${CMAKE_BINARY_DIR}/bin")
-file(COPY ${acceptanceTestFiles} DESTINATION "${CMAKE_BINARY_DIR}")
+file(COPY ${acceptanceTestFiles} DESTINATION "${CMAKE_BINARY_DIR}/tests")
+file(COPY "AcceptanceTests/run_tests.sh" DESTINATION "${CMAKE_BINARY_DIR}")
 file(COPY "ucif" DESTINATION "${CMAKE_BINARY_DIR}")
