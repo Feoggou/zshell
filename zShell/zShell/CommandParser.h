@@ -1,6 +1,7 @@
 #pragma once
 
 #include <string>
+#include <memory>
 
 
 namespace Zen {
@@ -21,7 +22,7 @@ public:
     virtual ~CommandParser() {}
 
     virtual void setScriptContent(const std::string&) = 0;
-    virtual Command* readNext() = 0;
+    virtual std::unique_ptr<Command> readNext() = 0;
 };
 
 }

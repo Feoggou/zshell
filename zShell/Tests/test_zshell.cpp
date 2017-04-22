@@ -47,13 +47,20 @@ public:
     MOCK_METHOD1(readAll, std::string(const std::string& fileName));
 };
 
-
 class MockParser: public Zen::CommandParser
 {
 public:
     void setScriptContent(const std::string&) override {}
 
-    MOCK_METHOD0(readNext, Zen::Command*());
+    // TODO: update google test to 1.8 and follow this documenatation:
+    //      https://github.com/google/googletest/blob/master/googlemock/docs/CookBook.md
+    // in google test 1.8, we can do without this Proxy hack
+    MOCK_METHOD0(readNextProxy, Zen::Command*());
+
+    std::unique_ptr<Zen::Command> readNext() override
+    {
+        return std::unique_ptr<Zen::Command> { readNextProxy() };
+    }
 };
 
 
@@ -75,7 +82,6 @@ protected:
 
 /*******************************************/
 
-
 TEST(ZShell, givenFileName_readsAndExecutesScript)
 {
     auto textFile = std::make_shared<MockTextFile>();
@@ -94,57 +100,67 @@ TEST(ZShell, givenFileName_readsAndExecutesScript)
 
 TEST_F(ZShellTest, executeEcho_callsParser_executesCommandEcho)
 {
-    MockCommand echoCmd;
-    echoCmd.setArguments("message");
+    auto echoCmd = new MockCommand;
+    echoCmd->setArguments("message");
 
-    EXPECT_CALL(parser, readNext())
-            .WillOnce(Return(&echoCmd))
+    // TODO: update google test to 1.8 and follow this documenatation:
+    //      https://github.com/google/googletest/blob/master/googlemock/docs/CookBook.md
+    // In order to learn how to use Return(MyMove(...
+    EXPECT_CALL(parser, readNextProxy())    //TODO: readNext()
+            .WillOnce(Return(echoCmd))
             .WillOnce(Return(nullptr));
 
     //TODO: should we also expect 'setScriptContent' to be called?
-    EXPECT_CALL(echoCmd, execute(_));
+    EXPECT_CALL(*echoCmd, execute(_));
 
     shell.execute("echo message", stdOutContent);
 }
 
 TEST_F(ZShellTest, when_haveTwoCommands_callReadNextCommand_thenExecuteEach)
 {
-    MockCommand echoCmd, exitCmd;
+    //MockCommand echoCmd, exitCmd;
+    auto echoCmd = new MockCommand;
+    auto exitCmd = new MockCommand;
 
-    echoCmd.setArguments("exiting...");
-    exitCmd.setArguments("-5");
+    echoCmd->setArguments("exiting...");
+    exitCmd->setArguments("-5");
 
-    EXPECT_CALL(parser, readNext())
-            .WillOnce(Return(&echoCmd))
-            .WillOnce(Return(&exitCmd))
+    // TODO: update google test to 1.8 and follow this documenatation:
+    //      https://github.com/google/googletest/blob/master/googlemock/docs/CookBook.md
+    // In order to learn how to use Return(MyMove(...
+    EXPECT_CALL(parser, readNextProxy())    //TODO: readNext()
+            .WillOnce(Return(echoCmd))
+            .WillOnce(Return(exitCmd))
             .WillOnce(Return(nullptr));
 
     //TODO: should we also expect 'setScriptContent' to be called?
-    EXPECT_CALL(echoCmd, execute(_));
-    EXPECT_CALL(exitCmd, execute(_));
+    EXPECT_CALL(*echoCmd, execute(_));
+    EXPECT_CALL(*exitCmd, execute(_));
 
     shell.execute("<dummy>", stdOutContent);
 }
 
 TEST_F(ZShellTest, when_firstCommandFails_othersAreNotExecuted)
 {
-    MockCommand failingCmd;
+    auto failingCmd = new MockCommand;
 
-    failingCmd.setArguments("##??<error>");
+    failingCmd->setArguments("##??<error>");
 
-    EXPECT_CALL(parser, readNext())
+    // TODO: update google test to 1.8 and follow this documenatation:
+    //      https://github.com/google/googletest/blob/master/googlemock/docs/CookBook.md
+    // In order to learn how to use Return(MyMove(...
+    EXPECT_CALL(parser, readNextProxy())    //TODO: readNext()
             .Times(1)
-            .WillOnce(Return(&failingCmd));
+            .WillOnce(Return(failingCmd));
 
     //TODO: should we also expect 'setScriptContent' to be called?
-    EXPECT_CALL(failingCmd, execute(_))
+    EXPECT_CALL(*failingCmd, execute(_))
             .WillOnce(Return(-4));
 
     int result = shell.execute("<dummy>", stdOutContent);
 
     ASSERT_EQ(-4, result);
 }
-
 
 int main(int argc, char* argv[])
 {

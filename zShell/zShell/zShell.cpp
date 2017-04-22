@@ -30,7 +30,7 @@ int Zen::ZShell::execute(const std::string& scriptContent, std::string& stdOutCo
 
     cmdParser.setScriptContent(scriptContent);
 
-    while (Command* cmd = cmdParser.readNext())
+    while (std::unique_ptr<Command> cmd = cmdParser.readNext())
     {
         error = cmd->execute(stdOutContent);
 

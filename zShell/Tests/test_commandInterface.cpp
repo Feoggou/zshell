@@ -68,7 +68,7 @@ TEST(Command, getCommandInterface_forCommandCreate_returnsCommandPtr)
         "fs@create $what\n";
     Zen::ConcreteCommandInterface cmdIf;
 
-    Zen::Command* command = cmdIf.getCommandInterface(cmdDescription);
+    std::unique_ptr<Zen::Command> command { cmdIf.buildCommandInterface(cmdDescription) };
 
     ASSERT_NE(nullptr, command);
     ASSERT_EQ("fs@create", command->name());
@@ -80,7 +80,7 @@ TEST(Command, getCommandInterface_forCommandEcho_returnsCommandPtr)
         "echo $what\n";
     Zen::ConcreteCommandInterface cmdIf;
 
-    Zen::Command* command = cmdIf.getCommandInterface(cmdDescription);
+    std::unique_ptr<Zen::Command> command { cmdIf.buildCommandInterface(cmdDescription) };
 
     ASSERT_NE(nullptr, command);
     ASSERT_EQ("echo", command->name());

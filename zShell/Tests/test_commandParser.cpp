@@ -50,7 +50,7 @@ TEST(CommandParser, echoMessage_createsCommandEcho)
 {
     auto parser = createParser("echo message");
 
-    Zen::Command* cmd = parser.readNext();
+    auto cmd = parser.readNext();
 
     cmd->arguments();
 
@@ -61,7 +61,7 @@ TEST(CommandParser, echoMessageWithNewline_createsCommandEchoWithoutNewline)
 {
     auto parser = createParser("echo message\n");
 
-    Zen::Command* cmd = parser.readNext();
+    auto cmd = parser.readNext();
 
     ASSERT_CMD_EQ(cmd, "echo", "message");
 }
@@ -70,7 +70,7 @@ TEST(CommandParser, exit466_createsCommandExit)
 {
     auto parser = createParser("exit 466\n");
 
-    Zen::Command* cmd = parser.readNext();
+    auto cmd = parser.readNext();
 
     ASSERT_CMD_EQ(cmd, "exit", "466");
 }
@@ -79,7 +79,7 @@ TEST(CommandParser, exit_createsCommandExit_withEmptyArgs)
 {
     auto parser = createParser("exit");
 
-    Zen::Command* cmd = parser.readNext();
+    auto cmd = parser.readNext();
 
     ASSERT_CMD_EQ(cmd, "exit", "");
 }
@@ -88,9 +88,9 @@ TEST(CommandParser, canParseTwoCommands_eachOnItsLine)
 {
     auto parser = createParser("echo exiting\nexit\n");
 
-    Zen::Command* cmdEcho = parser.readNext();
-    Zen::Command* cmdExit = parser.readNext();
-    Zen::Command* cmdNull = parser.readNext();
+    auto cmdEcho = parser.readNext();
+    auto cmdExit = parser.readNext();
+    auto cmdNull = parser.readNext();
 
     ASSERT_CMD_EQ(cmdEcho, "echo", "exiting");
     ASSERT_CMD_EQ(cmdExit, "exit", "");
@@ -102,7 +102,7 @@ TEST(CommandParser, fs_create_createsCommand_FSCreate)
 {
     auto parser = createParser("fs@create myfile");
 
-    Zen::Command* cmd = parser.readNext();
+    auto cmd = parser.readNext();
 
     ASSERT_CMD_EQ(cmd, "fs@create", "myfile");
 }
@@ -115,9 +115,8 @@ public:
     MOCK_CONST_METHOD1(readCommandName, std::string(const std::string& line));
     MOCK_CONST_METHOD2(readCommandArgs, std::string(const std::string&, std::string));
     MOCK_CONST_METHOD1(getCommandFile, std::string(const std::string& fileName));
-    MOCK_CONST_METHOD1(getCommandInterface, Zen::Command*(const std::string&));
+    MOCK_CONST_METHOD1(buildCommandInterface, Zen::Command*(const std::string&));
 };
-
 
 TEST(CommandParser, whenHaveCommandCreate_readNext_findsCommandInterface)
 {
@@ -125,7 +124,7 @@ TEST(CommandParser, whenHaveCommandCreate_readNext_findsCommandInterface)
     auto cif = std::make_shared<MockCommandInterface>();
     auto parser = createParser("fs@create myfile", cif);
 
-    Zen::CreateCommand cmd;
+    auto cmd = new Zen::CreateCommand;
 
     EXPECT_CALL(*cif, readCommandName("fs@create myfile"))
             .WillOnce(Return("fs@create"));
@@ -133,15 +132,15 @@ TEST(CommandParser, whenHaveCommandCreate_readNext_findsCommandInterface)
     EXPECT_CALL(*cif, getCommandFile("fs@create"))
             .WillOnce(Return("content"));
 
-    EXPECT_CALL(*cif, getCommandInterface("content"))
-            .WillOnce(Return(&cmd));
+    EXPECT_CALL(*cif, buildCommandInterface("content"))
+            .WillOnce(Return(cmd));
 
     EXPECT_CALL(*cif, readCommandArgs("fs@create", "fs@create myfile"))
             .WillOnce(Return("myfile"));
 
-    Zen::Command* actual = parser.readNext();
+    std::unique_ptr<Zen::Command> actual = parser.readNext();
 
-    ASSERT_EQ(&cmd, actual);
+    ASSERT_EQ(cmd, actual.get());
 }
 
 

@@ -30,7 +30,7 @@ std::string Zen::CommandParserImpl::readCommandArgs(const std::string& cmdName)
     return arguments;
 }
 
-Zen::Command *Zen::CommandParserImpl::readNext()
+std::unique_ptr<Zen::Command> Zen::CommandParserImpl::readNext()
 {
     if (scriptContent.empty())
         return nullptr;
@@ -44,7 +44,7 @@ Zen::Command *Zen::CommandParserImpl::readNext()
     }
 
     std::string content = cif->getCommandFile(cmdName);
-    Zen::Command* p = cif->getCommandInterface(content);
+    std::unique_ptr<Zen::Command> p { cif->buildCommandInterface(content) };
 
     std::string arguments = cif->readCommandArgs(cmdName, scriptContent);
     p->setArguments(arguments);

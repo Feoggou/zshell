@@ -18,7 +18,7 @@ public:
     explicit CommandParserImpl(std::shared_ptr<CommandInterface> cif = nullptr);
 
     void setScriptContent(const std::string& content) override { scriptContent = content; }
-    Command* readNext() override;
+    std::unique_ptr<Command> readNext() override;
 
 private:
     std::string readCommandArgs(const std::string& cmdName);

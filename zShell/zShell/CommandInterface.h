@@ -58,14 +58,15 @@ public:
     virtual std::string getCommandFile(const std::string& commandName) const = 0;
 
     /**
-     * @brief getCommandInterface
+     * @brief buildCommandInterface
      *      Given the content of a UCIF file, return a Command object that matches it.
      * @param content
      *      The content of the UCIF file
      * @return
      *      A constructed Command object.
+     *      NOTE: caller is responsible with deleting allocated memory.
      */
-    virtual Zen::Command* getCommandInterface(const std::string& content) const = 0;
+    virtual Zen::Command* buildCommandInterface(const std::string& content) const = 0;
 };
 
 }

@@ -62,7 +62,7 @@ std::string Zen::ConcreteCommandInterface::getCommandFile(const std::string& com
 }
 
 // TODO: MUST rewrite. This is a terribly simplified functionality.
-Zen::Command* Zen::ConcreteCommandInterface::getCommandInterface(const std::string& content) const
+Zen::Command* Zen::ConcreteCommandInterface::buildCommandInterface(const std::string& content) const
 {
     bool cmdIsCreate = true;
     size_t index = content.find("fs@create", 0);
