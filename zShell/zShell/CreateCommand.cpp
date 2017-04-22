@@ -3,9 +3,6 @@
 #include <fstream>
 
 
-const std::string Zen::CreateCommand::cmdName = "fs@create";
-
-
 int Zen::CreateCommand::execute(std::string&)
 {
     /*TODO: perhaps I should wrap this call, so I would be able to unit test this function.
@@ -13,7 +10,7 @@ int Zen::CreateCommand::execute(std::string&)
      */
     std::ofstream stream;
 
-    stream.open(args, std::ios::out);
+    stream.open(arguments(), std::ios::out);
 
     return 0;
 }

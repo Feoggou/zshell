@@ -5,23 +5,25 @@
 #include <string>
 
 namespace Zen {
-// NOTE: Could refactor both Echo and Exit into a 'BaseCommand' abstract class,
-//       but these are temporary classes (will be read from a script file)
+// NOTE: Temporary class (will be read from a script file)
 class ExitCommand: public Command
 {
 public:
     ExitCommand(const std::string& args)
-        : args(args)
+        : Command(args)
     {}
 
-    int execute(std::string&) override { if (args.empty()) return 0; return std::stoi(args); }
-    std::string arguments() const override { return args; }
-    void setArguments(const std::string& arguments) override { args = arguments; }
-    std::string name() const override { return cmdName; }
+    int execute(std::string&) override
+    {
+        std::string args = arguments();
 
-private:
-    std::string args;
-    static const std::string cmdName;
+        if (args.empty())
+            return 0;
+
+        return std::stoi(args);
+    }
+
+    std::string name() const override { return "exit"; }
 };
 
 }

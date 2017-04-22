@@ -26,8 +26,6 @@ using ::testing::SetArgReferee;
 using ::testing::DoAll;
 using ::testing::_;
 
-//TODO: REFACTOR
-
 
 TEST(Command, echo_addsToStdoutString)
 {
