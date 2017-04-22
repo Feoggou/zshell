@@ -11,16 +11,15 @@ namespace Zen {
 class CommandInterface;
 
 
-//TODO: Consider instead CommandParserImpl<TCommandInterface> with CommandParserImpl<MockCommandInterface>
+//TODO: Consider changing CommandParserImpl<MockCommandInterface> with CommandParserImpl<TCommandInterface>
 class CommandParserImpl final : public CommandParser
 {
 public:
-    CommandParserImpl(std::shared_ptr<CommandInterface> cif = nullptr);
+    explicit CommandParserImpl(std::shared_ptr<CommandInterface> cif = nullptr);
     void setScriptContent(const std::string& content) override { scriptContent = content; }
     Command* readNext() override;
 
 private:
-    bool beginsWithCommand(const std::string& cmdName);
     std::string readCommandArgs(const std::string& cmdName);
 
 private:

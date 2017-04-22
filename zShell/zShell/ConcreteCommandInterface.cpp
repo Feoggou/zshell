@@ -44,6 +44,7 @@ std::string Zen::ConcreteCommandInterface::readCommandName(const std::string &te
     return text.substr(0, idx);
 }
 
+// TODO: MUST refactor / rewrite this
 std::string Zen::ConcreteCommandInterface::getCommandFile(const std::string& commandName)
 {
     //TODO: what if builtin command such as 'echo' (atm)?
@@ -53,23 +54,19 @@ std::string Zen::ConcreteCommandInterface::getCommandFile(const std::string& com
     if (cmdName == "fs@create")
         cmdName = "create";
 
-    if (cmdName != "create" && cmdName != "echo" && cmdName != "exit")
-        throw std::runtime_error("Unexpected command: " + cmdName + ". Could not find CIF.");
-
     //TODO: make path to "ucif" configurable. Either read it from standard place or let the path be set at command line.
-    const std::string ucifPath = "/home/zenith/Projects/zshell-build/ucif/"; // TODO
+    const std::string ucifPath = "/home/zenith/Projects/zshell-build/ucif/";
     std::string filePath = ucifPath + cmdName + ".cif";
 
     assert(textFile);
 
+    //TODO: what if the file path / UCIF does not exist?
     return textFile->readAll(filePath);
 }
 
+// TODO: MUST rewrite. This is a terribly simplified functionality.
 Zen::Command* Zen::ConcreteCommandInterface::getCommandInterface(const std::string& content)
 {
-    //TODO: reimplement.
-    //this is a terribly simplified functionality.
-
     bool cmdIsCreate = true;
     size_t index = content.find("fs@create", 0);
     if (index == -1)

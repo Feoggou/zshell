@@ -61,8 +61,6 @@ TEST(Command, getCommandFile_readsContentFromCif)
     ASSERT_EQ(fileContent, actual);
 }
 
-//TODO: Implement TextFile::readAll
-
 TEST(Command, getCommandInterface_forCommandCreate_returnsCommandPtr)
 {
     std::string cmdDescription = "SYNTAX\n"

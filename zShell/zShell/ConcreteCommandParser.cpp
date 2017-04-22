@@ -30,11 +30,6 @@ std::string Zen::CommandParserImpl::readCommandArgs(const std::string& cmdName)
     return arguments;
 }
 
-bool Zen::CommandParserImpl::beginsWithCommand(const std::string& cmdName)
-{
-    return (0 == scriptContent.compare(0, cmdName.length(), cmdName));
-}
-
 Zen::Command *Zen::CommandParserImpl::readNext()
 {
     if (scriptContent.empty())
