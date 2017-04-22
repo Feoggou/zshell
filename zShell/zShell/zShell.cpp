@@ -15,33 +15,10 @@
 */
 
 #include "zShell.h"
-#include "ConcreteCommandParser.h"
 #include "Command.h"
 
-#include "zLib/ConcreteTextFile.h"
-
-#include <fstream>
 #include <iostream>
-#include <sstream>
 
-
-Zen::Shell::Shell(std::shared_ptr<TextFile> textFile_)
-    : textFile { textFile_ }
-{
-    if (!textFile_)
-        textFile.reset(new Zen::ConcreteTextFile);
-}
-
-int Zen::Shell::runScript(const std::string& scriptFile)
-{
-    std::string content = textFile->readAll(scriptFile);
-    std::string stdOutContent;
-
-    int exitCode = execute(content, stdOutContent);
-    outputToStdout(stdOutContent);
-
-    return exitCode;
-}
 
 Zen::ZShell::ZShell(CommandParser& parser)
     : cmdParser(parser)

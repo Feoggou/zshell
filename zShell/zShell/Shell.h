@@ -7,6 +7,12 @@ namespace Zen {
 
 class TextFile;
 
+
+/**
+ * @brief The Shell class
+ * Responsibity: performs the execution of a script given a script file.
+ *               In the future, possibly: also of a line of input from terminal (interactive).
+ */
 class Shell
 {
 public:
