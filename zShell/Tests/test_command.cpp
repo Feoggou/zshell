@@ -29,7 +29,8 @@ using ::testing::_;
 
 TEST(Command, echo_addsToStdoutString)
 {
-    Zen::EchoCommand cmd {"to-stdout"};
+    Zen::EchoCommand cmd;
+    cmd.setArguments("to-stdout");
     std::string stdOutString = "my-out ";
 
     int exitCode = cmd.execute(stdOutString);
@@ -40,7 +41,8 @@ TEST(Command, echo_addsToStdoutString)
 
 TEST(Command, exit3_returnsExitCode)
 {
-    Zen::ExitCommand cmd {"3"};
+    Zen::ExitCommand cmd;
+    cmd.setArguments("3");
     std::string stdOutString;
 
     int exitCode = cmd.execute(stdOutString);
@@ -50,7 +52,7 @@ TEST(Command, exit3_returnsExitCode)
 
 TEST(Command, exit_returnsExitCode_0)
 {
-    Zen::ExitCommand cmd {""};
+    Zen::ExitCommand cmd;
     std::string stdOutString;
 
     int exitCode = cmd.execute(stdOutString);

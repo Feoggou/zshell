@@ -88,9 +88,9 @@ Zen::Command* Zen::ConcreteCommandInterface::getCommandInterface(const std::stri
     //TODO: leak?
     //TODO: I think arguments are not being parsed correctly. Have no test for this.
     if (cmdIsCreate)
-        return new Zen::CreateCommand("");
+        return new Zen::CreateCommand;
     else if (cmdIsEcho)
-        return new Zen::EchoCommand("");
+        return new Zen::EchoCommand;
     else
-        return new Zen::ExitCommand("");
+        return new Zen::ExitCommand;
 }

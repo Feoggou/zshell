@@ -6,9 +6,6 @@
 namespace Zen {
 class Command {
 public:
-    //TODO: should not need the args - these should be computed separately
-    Command(const std::string& args) : args(args) {}
-
     virtual int execute(std::string&) = 0;
     virtual std::string name() const = 0;
 

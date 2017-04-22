@@ -9,10 +9,6 @@ namespace Zen {
 class EchoCommand: public Command
 {
 public:
-    EchoCommand(const std::string& args)
-        : Command(args)
-    {}
-
     int execute(std::string& stdOut) override
     {
         stdOut += arguments() + '\n';

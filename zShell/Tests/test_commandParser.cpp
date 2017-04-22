@@ -125,7 +125,7 @@ TEST(CommandParser, whenHaveCommandCreate_readNext_findsCommandInterface)
     auto cif = std::make_shared<MockCommandInterface>();
     auto parser = createParser("create myfile", cif);
 
-    Zen::CreateCommand cmd {""};
+    Zen::CreateCommand cmd;
 
     EXPECT_CALL(*cif, readCommandName("create myfile"))
             .WillOnce(Return("create"));

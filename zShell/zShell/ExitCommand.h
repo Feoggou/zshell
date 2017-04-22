@@ -9,10 +9,6 @@ namespace Zen {
 class ExitCommand: public Command
 {
 public:
-    ExitCommand(const std::string& args)
-        : Command(args)
-    {}
-
     int execute(std::string&) override
     {
         std::string args = arguments();

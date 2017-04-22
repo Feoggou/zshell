@@ -60,7 +60,6 @@ public:
 class MockCommand: public Zen::Command
 {
 public:
-    MockCommand(const std::string& args): Zen::Command(args) {}
     std::string name() const override { return ""; }
 
     MOCK_METHOD1(execute, int(std::string&));
@@ -95,7 +94,8 @@ TEST(ZShell, givenFileName_readsAndExecutesScript)
 
 TEST_F(ZShellTest, executeEcho_callsParser_executesCommandEcho)
 {
-    MockCommand echoCmd {"message"};
+    MockCommand echoCmd;
+    echoCmd.setArguments("message");
 
     EXPECT_CALL(parser, readNext())
             .WillOnce(Return(&echoCmd))
@@ -109,7 +109,10 @@ TEST_F(ZShellTest, executeEcho_callsParser_executesCommandEcho)
 
 TEST_F(ZShellTest, when_haveTwoCommands_callReadNextCommand_thenExecuteEach)
 {
-    MockCommand echoCmd{"exiting..."}, exitCmd{"-5"};
+    MockCommand echoCmd, exitCmd;
+
+    echoCmd.setArguments("exiting...");
+    exitCmd.setArguments("-5");
 
     EXPECT_CALL(parser, readNext())
             .WillOnce(Return(&echoCmd))
@@ -125,7 +128,9 @@ TEST_F(ZShellTest, when_haveTwoCommands_callReadNextCommand_thenExecuteEach)
 
 TEST_F(ZShellTest, when_firstCommandFails_othersAreNotExecuted)
 {
-    MockCommand failingCmd{"##??<error>"};
+    MockCommand failingCmd;
+
+    failingCmd.setArguments("##??<error>");
 
     EXPECT_CALL(parser, readNext())
             .Times(1)
