@@ -51,9 +51,6 @@ std::string Zen::ConcreteCommandInterface::getCommandFile(const std::string& com
 
     std::string cmdName = commandName;
 
-    if (cmdName == "fs@create")
-        cmdName = "create";
-
     //TODO: make path to "ucif" configurable. Either read it from standard place or let the path be set at command line.
     const std::string ucifPath = "/home/zenith/Projects/zshell-build/ucif/";
     std::string filePath = ucifPath + cmdName + ".cif";

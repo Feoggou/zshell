@@ -123,20 +123,20 @@ TEST(CommandParser, whenHaveCommandCreate_readNext_findsCommandInterface)
 {
     //a command in the like of "create file" seeks "cif" file and looks up "create"
     auto cif = std::make_shared<MockCommandInterface>();
-    auto parser = createParser("create myfile", cif);
+    auto parser = createParser("fs@create myfile", cif);
 
     Zen::CreateCommand cmd;
 
-    EXPECT_CALL(*cif, readCommandName("create myfile"))
-            .WillOnce(Return("create"));
+    EXPECT_CALL(*cif, readCommandName("fs@create myfile"))
+            .WillOnce(Return("fs@create"));
 
-    EXPECT_CALL(*cif, getCommandFile("create"))
+    EXPECT_CALL(*cif, getCommandFile("fs@create"))
             .WillOnce(Return("content"));
 
     EXPECT_CALL(*cif, getCommandInterface("content"))
             .WillOnce(Return(&cmd));
 
-    EXPECT_CALL(*cif, readCommandArgs("create", "create myfile"))
+    EXPECT_CALL(*cif, readCommandArgs("fs@create", "fs@create myfile"))
             .WillOnce(Return("myfile"));
 
     Zen::Command* actual = parser.readNext();

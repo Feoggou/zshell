@@ -38,11 +38,11 @@ public:
 TEST(Command, readCommandName_fromCifContent)
 {
     Zen::ConcreteCommandInterface cif;
-    std::string line = "create file";
+    std::string line = "fs@create file";
 
     auto commandName = cif.readCommandName(line);
 
-    ASSERT_EQ("create", commandName);
+    ASSERT_EQ("fs@create", commandName);
 }
 
 TEST(Command, getCommandFile_readsContentFromCif)
@@ -51,12 +51,12 @@ TEST(Command, getCommandFile_readsContentFromCif)
 
     Zen::ConcreteCommandInterface cif { textFile };
     std::string fileContent = "content";
-    std::string filePath = "/home/zenith/Projects/zshell-build/ucif/create.cif";
+    std::string filePath = "/home/zenith/Projects/zshell-build/ucif/fs@create.cif";
 
     EXPECT_CALL(*textFile, readAll(filePath))
             .WillOnce(Return("content"));
 
-    std::string actual = cif.getCommandFile("create");
+    std::string actual = cif.getCommandFile("fs@create");
 
     ASSERT_EQ(fileContent, actual);
 }
