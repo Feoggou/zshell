@@ -20,7 +20,7 @@ Zen::ConcreteCommandInterface::ConcreteCommandInterface(std::shared_ptr<TextFile
     }
 }
 
-std::string Zen::ConcreteCommandInterface::readCommandArgs(const std::string& cmdName, std::string content)
+std::string Zen::ConcreteCommandInterface::readCommandArgs(const std::string& cmdName, std::string content) const
 {
     std::string arguments = content.erase(0, cmdName.length() + 1);
 
@@ -34,7 +34,7 @@ std::string Zen::ConcreteCommandInterface::readCommandArgs(const std::string& cm
     return arguments;
 }
 
-std::string Zen::ConcreteCommandInterface::readCommandName(const std::string &text)
+std::string Zen::ConcreteCommandInterface::readCommandName(const std::string &text) const
 {
     size_t space = text.find(' ');
     size_t newline = text.find('\n');
@@ -45,7 +45,7 @@ std::string Zen::ConcreteCommandInterface::readCommandName(const std::string &te
 }
 
 // TODO: MUST refactor / rewrite this
-std::string Zen::ConcreteCommandInterface::getCommandFile(const std::string& commandName)
+std::string Zen::ConcreteCommandInterface::getCommandFile(const std::string& commandName) const
 {
     //TODO: what if builtin command such as 'echo' (atm)?
 
@@ -62,7 +62,7 @@ std::string Zen::ConcreteCommandInterface::getCommandFile(const std::string& com
 }
 
 // TODO: MUST rewrite. This is a terribly simplified functionality.
-Zen::Command* Zen::ConcreteCommandInterface::getCommandInterface(const std::string& content)
+Zen::Command* Zen::ConcreteCommandInterface::getCommandInterface(const std::string& content) const
 {
     bool cmdIsCreate = true;
     size_t index = content.find("fs@create", 0);

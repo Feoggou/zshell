@@ -112,10 +112,10 @@ TEST(CommandParser, fs_create_createsCommand_FSCreate)
 class MockCommandInterface: public Zen::CommandInterface
 {
 public:
-    MOCK_METHOD1(readCommandName, std::string(const std::string& line));
-    MOCK_METHOD2(readCommandArgs, std::string(const std::string&, std::string));
-    MOCK_METHOD1(getCommandFile, std::string(const std::string& fileName));
-    MOCK_METHOD1(getCommandInterface, Zen::Command*(const std::string&));
+    MOCK_CONST_METHOD1(readCommandName, std::string(const std::string& line));
+    MOCK_CONST_METHOD2(readCommandArgs, std::string(const std::string&, std::string));
+    MOCK_CONST_METHOD1(getCommandFile, std::string(const std::string& fileName));
+    MOCK_CONST_METHOD1(getCommandInterface, Zen::Command*(const std::string&));
 };
 
 

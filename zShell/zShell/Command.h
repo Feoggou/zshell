@@ -4,8 +4,11 @@
 
 
 namespace Zen {
+
 class Command {
 public:
+    virtual ~Command() {}
+
     virtual int execute(std::string&) = 0;
     virtual std::string name() const = 0;
 

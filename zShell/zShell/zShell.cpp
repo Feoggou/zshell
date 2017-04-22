@@ -42,7 +42,7 @@ int Zen::ZShell::execute(const std::string& scriptContent, std::string& stdOutCo
     return 0;
 }
 
-void Zen::ZShell::outputToStdout(const std::string &message)
+void Zen::ZShell::outputToStdout(const std::string &message) const
 {
     std::cout << message;
 }

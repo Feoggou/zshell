@@ -19,10 +19,11 @@ public:
     explicit Shell(std::shared_ptr<TextFile> textFile = nullptr);
     virtual ~Shell() {}
 
-    virtual int execute(const std::string& scriptContent, std::string& stdOutContent) = 0;
-    virtual void outputToStdout(const std::string& message) = 0;
-
     int runScript(const std::string& scriptFile);
+
+protected:
+    virtual int execute(const std::string& scriptContent, std::string& stdOutContent) = 0;
+    virtual void outputToStdout(const std::string& message) const = 0;
 
 protected:
     std::shared_ptr<TextFile> textFile;

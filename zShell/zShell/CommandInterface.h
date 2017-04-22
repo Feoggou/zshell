@@ -30,7 +30,7 @@ public:
      * @return
      *      The name of the command
      */
-    virtual std::string readCommandName(const std::string& line) = 0;
+    virtual std::string readCommandName(const std::string& line) const = 0;
 
     /**
      * @brief readCommandArgs
@@ -43,7 +43,7 @@ public:
      * @return
      *      the text string representing the arguments of the command.
      */
-    virtual std::string readCommandArgs(const std::string& cmdName, std::string content) = 0;
+    virtual std::string readCommandArgs(const std::string& cmdName, std::string content) const = 0;
 
     /**
      * @brief getCommandFile
@@ -55,7 +55,7 @@ public:
      * @return
      *      The content of the UCIF file (string)
      */
-    virtual std::string getCommandFile(const std::string& commandName) = 0;
+    virtual std::string getCommandFile(const std::string& commandName) const = 0;
 
     /**
      * @brief getCommandInterface
@@ -65,7 +65,7 @@ public:
      * @return
      *      A constructed Command object.
      */
-    virtual Zen::Command* getCommandInterface(const std::string& content) = 0;
+    virtual Zen::Command* getCommandInterface(const std::string& content) const = 0;
 };
 
 }

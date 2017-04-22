@@ -38,7 +38,7 @@ public:
     {}
 
     MOCK_METHOD2(execute, int(const std::string&, std::string&));
-    MOCK_METHOD1(outputToStdout, void(const std::string&));
+    MOCK_CONST_METHOD1(outputToStdout, void(const std::string&));
 };
 
 class MockTextFile: public Zen::TextFile
