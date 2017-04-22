@@ -33,7 +33,6 @@ namespace Zen
     public:
         ZShell(CommandParser& parser);
 
-        std::string readFile(const std::string& fileName) override;
         int execute(const std::string& scriptContent, std::string& stdOutContent) override;
         void outputToStdout(const std::string& message) override;
 

@@ -19,6 +19,8 @@
 #include "zShell/Command.h"
 #include "zShell/ConcreteCommandParser.h"
 
+#include "zLib/TextFile.h"
+
 #include "gmock/gmock.h"
 
 using ::testing::Return;
@@ -31,9 +33,18 @@ using ::testing::_;
 class MockShell: public Zen::Shell
 {
 public:
-    MOCK_METHOD1(readFile, std::string(const std::string& fileName));
+    explicit MockShell(std::shared_ptr<Zen::TextFile> textFile)
+        : Shell(textFile)
+    {}
+
     MOCK_METHOD2(execute, int(const std::string&, std::string&));
     MOCK_METHOD1(outputToStdout, void(const std::string&));
+};
+
+class MockTextFile: public Zen::TextFile
+{
+public:
+    MOCK_METHOD1(readAll, std::string(const std::string& fileName));
 };
 
 
@@ -70,9 +81,10 @@ protected:
 
 TEST(ZShell, givenFileName_readsAndExecutesScript)
 {
-    MockShell shell;
+    auto textFile = std::make_shared<MockTextFile>();
+    MockShell shell(textFile);
 
-    EXPECT_CALL(shell, readFile("filename"))
+    EXPECT_CALL(*textFile, readAll("filename"))
             .WillOnce(Return(std::string("scriptcontent")));
 
     EXPECT_CALL(shell, execute("scriptcontent", _))
@@ -81,19 +93,6 @@ TEST(ZShell, givenFileName_readsAndExecutesScript)
     EXPECT_CALL(shell, outputToStdout("message"));
 
     shell.runScript("filename");
-}
-
-
-TEST_F(ZShellTest, readFile)
-{
-    std::string actual = shell.readFile("echo.zsh");
-
-    ASSERT_EQ("echo mymessage\n\n", actual);
-}
-
-TEST_F(ZShellTest, whenScriptDoesNotExist_readFile_throwsException)
-{
-    ASSERT_THROW(shell.readFile("<file not existing >"), std::exception);
 }
 
 TEST_F(ZShellTest, executeEcho_callsParser_executesCommandEcho)

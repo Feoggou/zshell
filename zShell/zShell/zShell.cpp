@@ -18,25 +18,29 @@
 #include "ConcreteCommandParser.h"
 #include "Command.h"
 
+#include "zLib/TextFile.h"
+
 #include <fstream>
 #include <iostream>
 #include <sstream>
 
-#include <boost/filesystem.hpp>
 
-
-std::string Zen::ZShell::readFile(const std::string& fileName)
+Zen::Shell::Shell(std::shared_ptr<TextFile> textFile_)
+    : textFile { textFile_ }
 {
-    std::ifstream stream(fileName);
+    if (!textFile_)
+        textFile.reset(new Zen::ConcreteTextFile);
+}
 
-    if (!boost::filesystem::exists(fileName)) {
-        std::string errorMsg = "File '" + fileName + "' does not exist";
-        throw std::runtime_error(errorMsg);
-    }
+int Zen::Shell::runScript(const std::string& scriptFile)
+{
+    std::string content = textFile->readAll(scriptFile);
+    std::string stdOutContent;
 
-    std::string content = { std::istreambuf_iterator<char>(stream), std::istreambuf_iterator<char>() };
+    int exitCode = execute(content, stdOutContent);
+    outputToStdout(stdOutContent);
 
-    return content;
+    return exitCode;
 }
 
 Zen::ZShell::ZShell(CommandParser& parser)

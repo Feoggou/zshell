@@ -6,9 +6,6 @@
 
 std::string Zen::ConcreteTextFile::readAll(const std::string& filePath)
 {
-    //TODO: duplicate of zShell's
-    //TODO: have test?
-
     std::ifstream stream(filePath);
 
     if (!boost::filesystem::exists(filePath)) {
