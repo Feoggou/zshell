@@ -18,7 +18,7 @@
 #include "ConcreteCommandParser.h"
 #include "Command.h"
 
-#include "zLib/TextFile.h"
+#include "zLib/ConcreteTextFile.h"
 
 #include <fstream>
 #include <iostream>

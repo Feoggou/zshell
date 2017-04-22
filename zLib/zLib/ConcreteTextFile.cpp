@@ -1,4 +1,4 @@
-#include "TextFile.h"
+#include "ConcreteTextFile.h"
 
 #include <boost/filesystem.hpp>
 

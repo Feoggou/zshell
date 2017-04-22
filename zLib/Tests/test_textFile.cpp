@@ -14,7 +14,7 @@
 *  limitations under the License.
 */
 
-#include "zLib/TextFile.h"
+#include "zLib/ConcreteTextFile.h"
 
 #include "gmock/gmock.h"
 

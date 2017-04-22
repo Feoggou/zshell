@@ -1,6 +1,6 @@
 #include "ConcreteCommandInterface.h"
 
-#include "zLib/TextFile.h"
+#include "zLib/ConcreteTextFile.h"
 
 #include "CreateCommand.h"
 #include "EchoCommand.h"
