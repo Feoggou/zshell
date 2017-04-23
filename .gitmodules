@@ -4,3 +4,4 @@
 [submodule "wiki"]
 	path = wiki
 	url = git@bitbucket.org:Feoggou/zsearch.git/wiki
+	branch = master
