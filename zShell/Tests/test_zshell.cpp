@@ -24,6 +24,7 @@
 #include "gmock/gmock.h"
 
 using ::testing::Return;
+using ::testing::ByMove;
 using ::testing::SetArgReferee;
 using ::testing::DoAll;
 using ::testing::_;
@@ -52,15 +53,7 @@ class MockParser: public Zen::CommandParser
 public:
     void setScriptContent(const std::string&) override {}
 
-    // TODO: update google test to 1.8 and follow this documenatation:
-    //      https://github.com/google/googletest/blob/master/googlemock/docs/CookBook.md
-    // in google test 1.8, we can do without this Proxy hack
-    MOCK_METHOD0(readNextProxy, Zen::Command*());
-
-    std::unique_ptr<Zen::Command> readNext() override
-    {
-        return std::unique_ptr<Zen::Command> { readNextProxy() };
-    }
+    MOCK_METHOD0(readNext, std::unique_ptr<Zen::Command>());
 };
 
 
@@ -97,21 +90,19 @@ TEST(ZShell, givenFileName_readsAndExecutesScript)
 
     shell.runScript("filename");
 }
-
 TEST_F(ZShellTest, executeEcho_callsParser_executesCommandEcho)
 {
-    auto echoCmd = new MockCommand;
-    echoCmd->setArguments("message");
+    auto echoCmdPtr = std::make_unique<MockCommand>();
+    echoCmdPtr->setArguments("message");
 
-    // TODO: update google test to 1.8 and follow this documenatation:
-    //      https://github.com/google/googletest/blob/master/googlemock/docs/CookBook.md
-    // In order to learn how to use Return(MyMove(...
-    EXPECT_CALL(parser, readNextProxy())    //TODO: readNext()
-            .WillOnce(Return(echoCmd))
-            .WillOnce(Return(nullptr));
+    MockCommand& echoCmd = *echoCmdPtr;
+
+    EXPECT_CALL(parser, readNext())    //TODO: readNext()
+            .WillOnce(Return(ByMove(std::move(echoCmdPtr))))
+            .WillOnce(Return(ByMove(nullptr)));
 
     //TODO: should we also expect 'setScriptContent' to be called?
-    EXPECT_CALL(*echoCmd, execute(_));
+    EXPECT_CALL(echoCmd, execute(_));
 
     shell.execute("echo message", stdOutContent);
 }
@@ -119,42 +110,40 @@ TEST_F(ZShellTest, executeEcho_callsParser_executesCommandEcho)
 TEST_F(ZShellTest, when_haveTwoCommands_callReadNextCommand_thenExecuteEach)
 {
     //MockCommand echoCmd, exitCmd;
-    auto echoCmd = new MockCommand;
-    auto exitCmd = new MockCommand;
+    auto echoCmdPtr = std::make_unique<MockCommand>();
+    auto exitCmdPtr = std::make_unique<MockCommand>();
 
-    echoCmd->setArguments("exiting...");
-    exitCmd->setArguments("-5");
+    MockCommand& echoCmd = *echoCmdPtr;
+    MockCommand& exitCmd = *exitCmdPtr;
 
-    // TODO: update google test to 1.8 and follow this documenatation:
-    //      https://github.com/google/googletest/blob/master/googlemock/docs/CookBook.md
-    // In order to learn how to use Return(MyMove(...
-    EXPECT_CALL(parser, readNextProxy())    //TODO: readNext()
-            .WillOnce(Return(echoCmd))
-            .WillOnce(Return(exitCmd))
-            .WillOnce(Return(nullptr));
+    echoCmdPtr->setArguments("exiting...");
+    exitCmdPtr->setArguments("-5");
+
+    EXPECT_CALL(parser, readNext())
+            .WillOnce(Return(ByMove(std::move(echoCmdPtr))))
+            .WillOnce(Return(ByMove(std::move(exitCmdPtr))))
+            .WillOnce(Return(ByMove(nullptr)));
 
     //TODO: should we also expect 'setScriptContent' to be called?
-    EXPECT_CALL(*echoCmd, execute(_));
-    EXPECT_CALL(*exitCmd, execute(_));
+    EXPECT_CALL(echoCmd, execute(_));
+    EXPECT_CALL(exitCmd, execute(_));
 
     shell.execute("<dummy>", stdOutContent);
 }
 
 TEST_F(ZShellTest, when_firstCommandFails_othersAreNotExecuted)
 {
-    auto failingCmd = new MockCommand;
+    auto failingCmdPtr = std::make_unique<MockCommand>();
+    MockCommand& failingCmd = *failingCmdPtr;
 
-    failingCmd->setArguments("##??<error>");
+    failingCmdPtr->setArguments("##??<error>");
 
-    // TODO: update google test to 1.8 and follow this documenatation:
-    //      https://github.com/google/googletest/blob/master/googlemock/docs/CookBook.md
-    // In order to learn how to use Return(MyMove(...
-    EXPECT_CALL(parser, readNextProxy())    //TODO: readNext()
+    EXPECT_CALL(parser, readNext())
             .Times(1)
-            .WillOnce(Return(failingCmd));
+            .WillOnce(Return(ByMove(std::move(failingCmdPtr))));
 
     //TODO: should we also expect 'setScriptContent' to be called?
-    EXPECT_CALL(*failingCmd, execute(_))
+    EXPECT_CALL(failingCmd, execute(_))
             .WillOnce(Return(-4));
 
     int result = shell.execute("<dummy>", stdOutContent);
