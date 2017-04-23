@@ -1,10 +1,12 @@
 #include "ConcreteCommandInterface.h"
 
-#include "zLib/ConcreteTextFile.h"
-
 #include "CreateCommand.h"
 #include "EchoCommand.h"
 #include "ExitCommand.h"
+
+#include "zLib/ConcreteTextFile.h"
+
+#include "Config.h"
 
 #include <stdexcept>
 #include <iostream>
@@ -52,8 +54,7 @@ std::string Zen::ConcreteCommandInterface::getCommandFile(const std::string& com
     std::string cmdName = commandName;
 
     //TODO: make path to "ucif" configurable. Either read it from standard place or let the path be set at command line.
-    const std::string ucifPath = "/home/zenith/Projects/zshell-build/ucif/";
-    std::string filePath = ucifPath + cmdName + ".cif";
+    std::string filePath = Zen::ZSHELL_UCIF_DIR + cmdName + ".cif";
 
     assert(textFile);
 

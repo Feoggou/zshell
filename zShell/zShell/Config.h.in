@@ -1,0 +1,6 @@
+#pragma once
+
+namespace Zen {
+
+const std::string ZSHELL_UCIF_DIR = "${ZSHELL_UCIF_DIR}/";
+}

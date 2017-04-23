@@ -20,6 +20,8 @@
 
 #include "zLib/TextFile.h"
 
+#include "Config.h"
+
 #include "gmock/gmock.h"
 
 using ::testing::Return;
@@ -51,7 +53,7 @@ TEST(Command, getCommandFile_readsContentFromCif)
 
     Zen::ConcreteCommandInterface cif { textFile };
     std::string fileContent = "content";
-    std::string filePath = "/home/zenith/Projects/zshell-build/ucif/fs@create.cif";
+    std::string filePath = Zen::ZSHELL_UCIF_DIR + "fs@create.cif";
 
     EXPECT_CALL(*textFile, readAll(filePath))
             .WillOnce(Return("content"));

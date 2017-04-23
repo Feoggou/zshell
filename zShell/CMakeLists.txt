@@ -18,8 +18,11 @@ add_subdirectory(cZShell)
 
 file(GLOB zshellFiles "AcceptanceTests/*.zsh")
 file(GLOB acceptanceTestFiles "AcceptanceTests/*.py")
+file(GLOB ucifFiles "ucif/*.cif")
 
 file(COPY ${zshellFiles} DESTINATION "${CMAKE_BINARY_DIR}/bin")
 file(COPY ${acceptanceTestFiles} DESTINATION "${CMAKE_BINARY_DIR}/tests")
 file(COPY "AcceptanceTests/run_tests.sh" DESTINATION "${CMAKE_BINARY_DIR}")
-file(COPY "ucif" DESTINATION "${CMAKE_BINARY_DIR}")
+
+file(MAKE_DIRECTORY "${ZSHELL_UCIF_DIR}")
+file(COPY ${ucifFiles} DESTINATION "${ZSHELL_UCIF_DIR}")

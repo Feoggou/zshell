@@ -19,11 +19,27 @@ message(STATUS "module path= ${CMAKE_MODULE_PATH}")
 
 include(Macros)
 
+# OPTION
 option(PROJ_LIB_TYPES "Use zSearch and zLib as static libs." "STATIC")
 if (NOT PROJ_LIB_TYPES)
     set(PROJ_LIB_TYPES "STATIC")
 endif()
 message(STATUS "PROJ_LIB_TYPES=${PROJ_LIB_TYPES}")
+
+# OPTION
+option(UCIF_DIR "UCIF directory")
+if(NOT UCIF_DIR)
+  set(ZSHELL_UCIF_DIR "${CMAKE_BINARY_DIR}/ucif")
+else()
+  set(ZSHELL_UCIF_DIR "${UCIF_DIR}")
+endif()
+
+if (NOT IS_ABSOLUTE "${ZSHELL_UCIF_DIR}")
+    set (ZSHELL_UCIF_DIR "${CMAKE_BINARY_DIR}/${ZSHELL_UCIF_DIR}")
+endif()
+
+message(STATUS "UCIF directory = ${ZSHELL_UCIF_DIR}")
+
 
 enable_testing()
 

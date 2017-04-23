@@ -47,7 +47,7 @@ endmacro(_CreateTestProj)
 
 macro(CreateTests suffix)
     if ("${PROJ_LIB_TYPES}" STREQUAL "STATIC")
-        list(APPEND G_INCLUDE_DIRS "${GTEST_INCLUDE_DIR}" "${GMOCK_INCLUDE_DIR}" "${BOOST_INCLUDE_DIR}")
+        list(APPEND G_INCLUDE_DIRS "${GTEST_INCLUDE_DIR}" "${GMOCK_INCLUDE_DIR}" "${BOOST_INCLUDE_DIR}" "${CMAKE_BINARY_DIR}/Generated")
         list(APPEND G_LINK_DIRS "${GTEST_LIB_DIR}" "${GMOCK_LIB_DIR}" "${BOOST_LIB_DIR}")
 
         include_directories(${G_INCLUDE_DIRS})
@@ -76,7 +76,7 @@ macro (CreateProject name)
 
     SetLinkFlags()
 
-    list(APPEND G_INCLUDE_DIRS "${platformDir}" "${PROJECT_BINARY_DIR}/Generated" "${BOOST_INCLUDE_DIR}")
+    list(APPEND G_INCLUDE_DIRS "${platformDir}" "${PROJECT_BINARY_DIR}/Generated" "${CMAKE_BINARY_DIR}/Generated" "${BOOST_INCLUDE_DIR}")
     list(APPEND G_LINK_DIRS "${BOOST_LIB_DIR}")
 
     message(STATUS "Setting include directories for '${name}': ${G_INCLUDE_DIRS}")

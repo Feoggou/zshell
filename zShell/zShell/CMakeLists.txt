@@ -20,4 +20,6 @@ InitLib()
 list(APPEND G_INCLUDE_DIRS "${CMAKE_SOURCE_DIR}/zLib")
 list(APPEND G_LINK_TARGETS zLib)
 
+configure_file("${CMAKE_CURRENT_SOURCE_DIR}/Config.h.in" "${CMAKE_BINARY_DIR}/Generated/Config.h")
+
 CreateProject(zShell)
