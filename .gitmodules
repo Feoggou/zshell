@@ -1,7 +1,6 @@
 [submodule "gtest-1.8"]
 	path = gtest-1.8
 	url = https://github.com/google/googletest.git
-	branch = release-1.8.0
 [submodule "wiki"]
 	path = wiki
 	url = git@bitbucket.org:Feoggou/zsearch.git/wiki
