@@ -17,4 +17,4 @@ InitExe()
 list(APPEND G_INCLUDE_DIRS "${CMAKE_SOURCE_DIR}/zLib")
 list(APPEND G_LINK_TARGETS zLib)
 
-CreateTests(zLib_)
+CreateTests(zLib)

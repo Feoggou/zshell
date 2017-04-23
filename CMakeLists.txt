@@ -53,10 +53,7 @@ if("${CMAKE_CXX_COMPILER_ID}" STREQUAL "Clang" OR "${CMAKE_CXX_COMPILER_ID}" STR
   set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} --std=c++14 -fvisibility=hidden")
 endif()
 
-set(GMOCK_INCLUDE_DIR "${CMAKE_SOURCE_DIR}/gmock-1.7.0/include")
 set(GMOCK_LIB_DIR "${CMAKE_BINARY_DIR}/bin")
-
-set(GTEST_INCLUDE_DIR "${CMAKE_SOURCE_DIR}/gmock-1.7.0/gtest/include")
 set(GTEST_LIB_DIR "${CMAKE_BINARY_DIR}/bin")
 
 set(BOOST_INCLUDE_DIR "${CMAKE_HOME_DIRECTORY}/../boost_1_62/include")
@@ -64,15 +61,13 @@ set(BOOST_LIB_DIR "${CMAKE_HOME_DIRECTORY}/../boost_1_62/lib")
 
 set(G_BOOST_LIBRARIES "boost_filesystem" "boost_system")
 
-message(STATUS "GMOCK_INCLUDE_DIR=${GMOCK_INCLUDE_DIR}")
-message(STATUS "GTEST_INCLUDE_DIR=${GTEST_INCLUDE_DIR}")
 message(STATUS "GMOCK_LIB_DIR=${GMOCK_LIB_DIR}")
 message(STATUS "GTEST_LIB_DIR=${GTEST_LIB_DIR}")
 message(STATUS "BOOST_INCLUDE_DIR=${BOOST_INCLUDE_DIR}")
 message(STATUS "BOOST_LIB_DIR=${BOOST_LIB_DIR}")
 
 if ("${PROJ_LIB_TYPES}" STREQUAL "STATIC")
-    add_subdirectory(gmock-1.7.0)
+    add_subdirectory(gtest-1.8)
 endif()
 
 add_subdirectory(zLib)

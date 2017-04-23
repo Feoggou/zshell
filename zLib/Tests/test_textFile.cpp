@@ -22,9 +22,16 @@
 TEST(TextFile, readAll)
 {
     Zen::ConcreteTextFile textFile;
-    std::string actual = textFile.readAll("echo.zsh");
+    std::string actual = textFile.readAll("nonempty.file");
 
-    ASSERT_EQ("echo mymessage\n\n", actual);
+    ASSERT_EQ("this file is not empty.\n"
+              "don't believe? Read it!\n"
+              "\n"
+              "Yeah, I was right. See now?\n"
+              "Seer.\n"
+              "\n", actual);
+
+
 }
 
 TEST(TextFile, whenFileDoesNotExist_readAll_throwsException)
