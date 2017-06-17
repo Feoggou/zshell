@@ -16,13 +16,17 @@ A previous attempt of rewriting that project had been https://github.com/Feoggou
 # zshell
 
 ## Purpose
-### Product Vision
+### Product Vision (Why the project deserves to exist)
 Create a cross-platform interpreter with a unified command interface for managing the OS
 
-* What the project should accomplish:
-* Why the project is valuable:
-* Success Criteria - How will you know that the project succeeded and when will you decide?
-
+* What should the project accomplish?
+  (problem / opportunity that the project will address, expressed as an end result)
+  A simpler, more intuitive shell interpreter, that can replace bash and its utilities. Cross-platform (mainly unix, I'm not sure about windows since many sys admins on windows may currently use either UI or specific WMI stuff).
+* Why is the project valuable?
+  To customers: will be able to use zshell (instead of python / bash) for sys admin tasks, which will make their work (create, edit, maintain, test, debug) easier.
+  To me: 
+* (Success Criteria) How will you know that the project succeeded and when will you decide?
+  When I have a MVP and someone else chooses to use it instead of bash.
 ### Project Mission
 Users: Windows & Linux system administrators
 
