@@ -19,6 +19,10 @@ A previous attempt of rewriting that project had been https://github.com/Feoggou
 ### Product Vision
 Create a cross-platform interpreter with a unified command interface for managing the OS
 
+* What the project should accomplish:
+* Why the project is valuable:
+* Success Criteria - How will you know that the project succeeded and when will you decide?
+
 ### Project Mission
 Users: Windows & Linux system administrators
 
