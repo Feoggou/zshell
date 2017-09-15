@@ -16,20 +16,6 @@ Zen::CommandParserImpl::CommandParserImpl(std::shared_ptr<CommandInterface> cif_
     }
 }
 
-std::string Zen::CommandParserImpl::readCommandArgs(const std::string& cmdName)
-{
-    std::string arguments = scriptContent.erase(0, cmdName.length() + 1);
-
-    size_t newLine = arguments.find('\n');
-    if (newLine != arguments.npos)
-    {
-        arguments.resize(newLine);
-        scriptContent.erase(0, newLine + 1);
-    }
-
-    return arguments;
-}
-
 std::unique_ptr<Zen::Command> Zen::CommandParserImpl::readNext()
 {
     if (scriptContent.empty())

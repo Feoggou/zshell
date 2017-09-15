@@ -18,7 +18,6 @@
 #include "zShell/ConcreteCommandParser.h"
 
 #include <iostream>
-#include <string>
 
 //TODO: if --version is required, output it.
 #include "Version.h"

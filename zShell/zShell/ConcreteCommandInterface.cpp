@@ -8,7 +8,6 @@
 
 #include "Config.h"
 
-#include <stdexcept>
 #include <iostream>
 #include <cassert>
 
@@ -51,10 +50,8 @@ std::string Zen::ConcreteCommandInterface::getCommandFile(const std::string& com
 {
     //TODO: what if builtin command such as 'echo' (atm)?
 
-    std::string cmdName = commandName;
-
     //TODO: make path to "ucif" configurable. Either read it from standard place or let the path be set at command line.
-    std::string filePath = Zen::ZSHELL_UCIF_DIR + cmdName + ".cif";
+    std::string filePath = Zen::ZSHELL_UCIF_DIR + commandName + ".cif";
 
     assert(textFile);
 

@@ -17,7 +17,7 @@ class Shell
 {
 public:
     explicit Shell(std::shared_ptr<TextFile> textFile = nullptr);
-    virtual ~Shell() {}
+    virtual ~Shell() = default;
 
     int runScript(const std::string& scriptFile);
 

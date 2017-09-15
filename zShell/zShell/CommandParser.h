@@ -19,7 +19,7 @@ class Command;
 class CommandParser
 {
 public:
-    virtual ~CommandParser() {}
+    virtual ~CommandParser() = default;
 
     virtual void setScriptContent(const std::string&) = 0;
     virtual std::unique_ptr<Command> readNext() = 0;

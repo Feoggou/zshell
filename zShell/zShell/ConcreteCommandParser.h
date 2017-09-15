@@ -21,9 +21,6 @@ public:
     std::unique_ptr<Command> readNext() override;
 
 private:
-    std::string readCommandArgs(const std::string& cmdName);
-
-private:
     std::string scriptContent;
     std::shared_ptr<Zen::CommandInterface> cif;
 };

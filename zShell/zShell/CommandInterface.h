@@ -12,7 +12,7 @@ class Command;
  * Main Responsibility:
  *     Given a UCIF file, construct a Command object that can run the command from the script file.
  *
- * TODO: We haven't sonsidered the separation between Interface and Implementation yet.
+ * TODO: We haven't considered the separation between Interface and Implementation yet.
  *       Basically, we can't construct a Command object before we find an implementation for this interface.
  *
  * NOTE: A Command Interface represents the signature of a command (name, args, types of args, number of args)
@@ -20,7 +20,7 @@ class Command;
 class CommandInterface
 {
 public:
-    virtual ~CommandInterface() {}
+    virtual ~CommandInterface() = default;
 
     /**
      * @brief readCommandName
