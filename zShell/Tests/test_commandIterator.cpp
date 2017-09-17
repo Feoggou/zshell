@@ -35,20 +35,20 @@ using ::testing::_;
     ASSERT_NE(cmd, nullptr); ASSERT_EQ(cmdName, cmd->name()); ASSERT_EQ(cmdArgs, cmd->arguments()); \
 }
 
-Zen::ConcreteCommandIterator createParser(const std::string& msg,
-                                    std::shared_ptr<Zen::CommandInterface> cif = std::make_shared<Zen::ConcreteCommandInterface>())
+Zen::ConcreteCommandIterator createIterator(const std::string& msg,
+                                    std::shared_ptr<Zen::ShellScriptParser> parser = std::make_shared<Zen::ConcreteShellScriptParser>())
 {
-    Zen::ConcreteCommandIterator parser {cif};
-    parser.setScriptContent(msg);
+    Zen::ConcreteCommandIterator iter {parser};
+    iter.setScriptContent(msg);
 
-    return parser;
+    return iter;
 }
 
 /***************************/
 
 TEST(CommandParser, echoMessage_createsCommandEcho)
 {
-    auto parser = createParser("echo message");
+    auto parser = createIterator("echo message");
 
     auto cmd = parser.readNext();
 
@@ -59,7 +59,7 @@ TEST(CommandParser, echoMessage_createsCommandEcho)
 
 TEST(CommandParser, echoMessageWithNewline_createsCommandEchoWithoutNewline)
 {
-    auto parser = createParser("echo message\n");
+    auto parser = createIterator("echo message\n");
 
     auto cmd = parser.readNext();
 
@@ -68,7 +68,7 @@ TEST(CommandParser, echoMessageWithNewline_createsCommandEchoWithoutNewline)
 
 TEST(CommandParser, exit466_createsCommandExit)
 {
-    auto parser = createParser("exit 466\n");
+    auto parser = createIterator("exit 466\n");
 
     auto cmd = parser.readNext();
 
@@ -77,7 +77,7 @@ TEST(CommandParser, exit466_createsCommandExit)
 
 TEST(CommandParser, exit_createsCommandExit_withEmptyArgs)
 {
-    auto parser = createParser("exit");
+    auto parser = createIterator("exit");
 
     auto cmd = parser.readNext();
 
@@ -86,7 +86,7 @@ TEST(CommandParser, exit_createsCommandExit_withEmptyArgs)
 
 TEST(CommandParser, canParseTwoCommands_eachOnItsLine)
 {
-    auto parser = createParser("echo exiting\nexit\n");
+    auto parser = createIterator("echo exiting\nexit\n");
 
     auto cmdEcho = parser.readNext();
     auto cmdExit = parser.readNext();
@@ -100,7 +100,7 @@ TEST(CommandParser, canParseTwoCommands_eachOnItsLine)
 
 TEST(CommandParser, fs_create_createsCommand_FSCreate)
 {
-    auto parser = createParser("fs@create myfile");
+    auto parser = createIterator("fs@create myfile");
 
     auto cmd = parser.readNext();
 
@@ -109,7 +109,7 @@ TEST(CommandParser, fs_create_createsCommand_FSCreate)
 
 /**************************************************/
 
-class MockCommandInterface: public Zen::CommandInterface
+class MockShellParser: public Zen::ShellScriptParser
 {
 public:
     MOCK_CONST_METHOD1(readCommandName, std::string(const std::string& line));
@@ -121,24 +121,24 @@ public:
 TEST(CommandParser, whenHaveCommandCreate_readNext_findsCommandInterface)
 {
     //a command in the like of "create file" seeks "cif" file and looks up "create"
-    auto cif = std::make_shared<MockCommandInterface>();
-    auto parser = createParser("fs@create myfile", cif);
+    auto parser = std::make_shared<MockShellParser>();
+    auto iter = createIterator("fs@create myfile", parser);
 
     auto cmd = new Zen::CreateCommand;
 
-    EXPECT_CALL(*cif, readCommandName("fs@create myfile"))
+    EXPECT_CALL(*parser, readCommandName("fs@create myfile"))
             .WillOnce(Return("fs@create"));
 
-    EXPECT_CALL(*cif, getCommandFile("fs@create"))
+    EXPECT_CALL(*parser, getCommandFile("fs@create"))
             .WillOnce(Return("content"));
 
-    EXPECT_CALL(*cif, buildCommandInterface("content"))
+    EXPECT_CALL(*parser, buildCommandInterface("content"))
             .WillOnce(Return(cmd));
 
-    EXPECT_CALL(*cif, readCommandArgs("fs@create", "fs@create myfile"))
+    EXPECT_CALL(*parser, readCommandArgs("fs@create", "fs@create myfile"))
             .WillOnce(Return("myfile"));
 
-    std::unique_ptr<Zen::Command> actual = parser.readNext();
+    std::unique_ptr<Zen::Command> actual = iter.readNext();
 
     ASSERT_EQ(cmd, actual.get());
 }

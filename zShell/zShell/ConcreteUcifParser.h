@@ -8,10 +8,10 @@ namespace Zen {
 
 class TextFile;
 
-class ConcreteCommandInterface: public CommandInterface
+class ConcreteShellScriptParser: public ShellScriptParser
 {
 public:
-    explicit ConcreteCommandInterface(std::shared_ptr<TextFile> textFile = nullptr);
+    explicit ConcreteShellScriptParser(std::shared_ptr<TextFile> textFile = nullptr);
 
     std::string readCommandName(const std::string& text) const override;
     std::string readCommandArgs(const std::string& cmdName, std::string content) const override;

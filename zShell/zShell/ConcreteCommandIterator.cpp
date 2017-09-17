@@ -7,12 +7,12 @@
 #include "CreateCommand.h"
 
 
-Zen::ConcreteCommandIterator::ConcreteCommandIterator(std::shared_ptr<CommandInterface> cif_)
-    : cif { cif_ }
+Zen::ConcreteCommandIterator::ConcreteCommandIterator(std::shared_ptr<ShellScriptParser> parser_)
+    : shellParser { parser_ }
 {
-    if (!cif)
+    if (!shellParser)
     {
-        cif.reset(new Zen::ConcreteCommandInterface);
+        shellParser.reset(new Zen::ConcreteShellScriptParser);
     }
 }
 
@@ -21,7 +21,7 @@ std::unique_ptr<Zen::Command> Zen::ConcreteCommandIterator::readNext()
     if (scriptContent.empty())
         return nullptr;
 
-    std::string cmdName = cif->readCommandName(scriptContent);
+    std::string cmdName = shellParser->readCommandName(scriptContent);
 
     if (cmdName.empty())
     {
@@ -29,10 +29,10 @@ std::unique_ptr<Zen::Command> Zen::ConcreteCommandIterator::readNext()
         return nullptr;
     }
 
-    std::string content = cif->getCommandFile(cmdName);
-    std::unique_ptr<Zen::Command> p { cif->buildCommandInterface(content) };
+    std::string content = shellParser->getCommandFile(cmdName);
+    std::unique_ptr<Zen::Command> p { shellParser->buildCommandInterface(content) };
 
-    std::string arguments = cif->readCommandArgs(cmdName, scriptContent);
+    std::string arguments = shellParser->readCommandArgs(cmdName, scriptContent);
     p->setArguments(arguments);
 
     size_t toErase = cmdName.length() + 1; // 1 = for last '\n'

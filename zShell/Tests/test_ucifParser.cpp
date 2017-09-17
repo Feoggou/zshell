@@ -39,10 +39,10 @@ public:
 
 TEST(Command, readCommandName_fromCifContent)
 {
-    Zen::ConcreteCommandInterface cif;
+    Zen::ConcreteShellScriptParser parser;
     std::string line = "fs@create file";
 
-    auto commandName = cif.readCommandName(line);
+    auto commandName = parser.readCommandName(line);
 
     ASSERT_EQ("fs@create", commandName);
 }
@@ -51,14 +51,14 @@ TEST(Command, getCommandFile_readsContentFromCif)
 {
     auto textFile = std::make_shared<MockTextFile>();
 
-    Zen::ConcreteCommandInterface cif { textFile };
+    Zen::ConcreteShellScriptParser parser { textFile };
     std::string fileContent = "content";
     std::string filePath = Zen::ZSHELL_UCIF_DIR + "fs@create.cif";
 
     EXPECT_CALL(*textFile, readAll(filePath))
             .WillOnce(Return("content"));
 
-    std::string actual = cif.getCommandFile("fs@create");
+    std::string actual = parser.getCommandFile("fs@create");
 
     ASSERT_EQ(fileContent, actual);
 }
@@ -68,9 +68,9 @@ TEST(Command, getCommandInterface_forCommandCreate_returnsCommandPtr)
     std::string cmdDescription = "SYNTAX\n"
         "# TODO: \"fs@\" here is temporary because we haven't implemented namespace lookup yet\n"
         "fs@create $what\n";
-    Zen::ConcreteCommandInterface cmdIf;
+    Zen::ConcreteShellScriptParser parser;
 
-    std::unique_ptr<Zen::Command> command { cmdIf.buildCommandInterface(cmdDescription) };
+    std::unique_ptr<Zen::Command> command { parser.buildCommandInterface(cmdDescription) };
 
     ASSERT_NE(nullptr, command);
     ASSERT_EQ("fs@create", command->name());
@@ -80,9 +80,9 @@ TEST(Command, getCommandInterface_forCommandEcho_returnsCommandPtr)
 {
     std::string cmdDescription = "SYNTAX\n"
         "echo $what\n";
-    Zen::ConcreteCommandInterface cmdIf;
+    Zen::ConcreteShellScriptParser parser;
 
-    std::unique_ptr<Zen::Command> command { cmdIf.buildCommandInterface(cmdDescription) };
+    std::unique_ptr<Zen::Command> command { parser.buildCommandInterface(cmdDescription) };
 
     ASSERT_NE(nullptr, command);
     ASSERT_EQ("echo", command->name());

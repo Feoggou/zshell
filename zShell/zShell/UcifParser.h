@@ -17,10 +17,10 @@ class Command;
  *
  * NOTE: A Command Interface represents the signature of a command (name, args, types of args, number of args)
  */
-class CommandInterface
+class ShellScriptParser
 {
 public:
-    virtual ~CommandInterface() = default;
+    virtual ~ShellScriptParser() = default;
 
     /**
      * @brief readCommandName
