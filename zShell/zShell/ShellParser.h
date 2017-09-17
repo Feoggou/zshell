@@ -7,20 +7,15 @@ namespace Zen {
 class Command;
 
 /**
- * @brief Represents the Interface of a command, as read from the UCIF file
- *
- * Main Responsibility:
- *     Given a UCIF file, construct a Command object that can run the command from the script file.
- *
  * TODO: We haven't considered the separation between Interface and Implementation yet.
  *       Basically, we can't construct a Command object before we find an implementation for this interface.
  *
  * NOTE: A Command Interface represents the signature of a command (name, args, types of args, number of args)
  */
-class ShellScriptParser
+class ShellParser
 {
 public:
-    virtual ~ShellScriptParser() = default;
+    virtual ~ShellParser() = default;
 
     /**
      * @brief readCommandName

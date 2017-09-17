@@ -7,12 +7,12 @@
 #include "CreateCommand.h"
 
 
-Zen::ConcreteCommandIterator::ConcreteCommandIterator(std::shared_ptr<ShellScriptParser> parser_)
+Zen::ConcreteCommandIterator::ConcreteCommandIterator(std::shared_ptr<ShellParser> parser_)
     : shellParser { parser_ }
 {
     if (!shellParser)
     {
-        shellParser.reset(new Zen::ConcreteShellScriptParser);
+        shellParser.reset(new Zen::ConcreteShellParser);
     }
 }
 

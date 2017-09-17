@@ -36,7 +36,7 @@ using ::testing::_;
 }
 
 Zen::ConcreteCommandIterator createIterator(const std::string& msg,
-                                    std::shared_ptr<Zen::ShellScriptParser> parser = std::make_shared<Zen::ConcreteShellScriptParser>())
+                                    std::shared_ptr<Zen::ShellParser> parser = std::make_shared<Zen::ConcreteShellParser>())
 {
     Zen::ConcreteCommandIterator iter {parser};
     iter.setScriptContent(msg);
@@ -109,7 +109,7 @@ TEST(CommandParser, fs_create_createsCommand_FSCreate)
 
 /**************************************************/
 
-class MockShellParser: public Zen::ShellScriptParser
+class MockShellParser: public Zen::ShellParser
 {
 public:
     MOCK_CONST_METHOD1(readCommandName, std::string(const std::string& line));

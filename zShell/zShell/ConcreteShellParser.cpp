@@ -12,7 +12,7 @@
 #include <cassert>
 
 
-Zen::ConcreteShellScriptParser::ConcreteShellScriptParser(std::shared_ptr<TextFile> textFile_)
+Zen::ConcreteShellParser::ConcreteShellParser(std::shared_ptr<TextFile> textFile_)
     : textFile { textFile_ }
 {
     if (!textFile)
@@ -21,7 +21,7 @@ Zen::ConcreteShellScriptParser::ConcreteShellScriptParser(std::shared_ptr<TextFi
     }
 }
 
-std::string Zen::ConcreteShellScriptParser::readCommandArgs(const std::string& cmdName, std::string content) const
+std::string Zen::ConcreteShellParser::readCommandArgs(const std::string& cmdName, std::string content) const
 {
     std::string arguments = content.erase(0, cmdName.length() + 1);
 
@@ -35,7 +35,7 @@ std::string Zen::ConcreteShellScriptParser::readCommandArgs(const std::string& c
     return arguments;
 }
 
-std::string Zen::ConcreteShellScriptParser::readCommandName(const std::string &text) const
+std::string Zen::ConcreteShellParser::readCommandName(const std::string &text) const
 {
     size_t space = text.find(' ');
     size_t newline = text.find('\n');
@@ -46,7 +46,7 @@ std::string Zen::ConcreteShellScriptParser::readCommandName(const std::string &t
 }
 
 // TODO: MUST refactor / rewrite this
-std::string Zen::ConcreteShellScriptParser::getCommandFile(const std::string& commandName) const
+std::string Zen::ConcreteShellParser::getCommandFile(const std::string& commandName) const
 {
     //TODO: what if builtin command such as 'echo' (atm)?
 
@@ -60,7 +60,7 @@ std::string Zen::ConcreteShellScriptParser::getCommandFile(const std::string& co
 }
 
 // TODO: MUST rewrite. This is a terribly simplified functionality.
-Zen::Command* Zen::ConcreteShellScriptParser::buildCommandInterface(const std::string& content) const
+Zen::Command* Zen::ConcreteShellParser::buildCommandInterface(const std::string& content) const
 {
     bool cmdIsCreate = true;
     size_t index = content.find("fs@create", 0);

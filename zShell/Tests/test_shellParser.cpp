@@ -39,7 +39,7 @@ public:
 
 TEST(Command, readCommandName_fromCifContent)
 {
-    Zen::ConcreteShellScriptParser parser;
+    Zen::ConcreteShellParser parser;
     std::string line = "fs@create file";
 
     auto commandName = parser.readCommandName(line);
@@ -51,7 +51,7 @@ TEST(Command, getCommandFile_readsContentFromCif)
 {
     auto textFile = std::make_shared<MockTextFile>();
 
-    Zen::ConcreteShellScriptParser parser { textFile };
+    Zen::ConcreteShellParser parser { textFile };
     std::string fileContent = "content";
     std::string filePath = Zen::ZSHELL_UCIF_DIR + "fs@create.cif";
 
@@ -68,7 +68,7 @@ TEST(Command, getCommandInterface_forCommandCreate_returnsCommandPtr)
     std::string cmdDescription = "SYNTAX\n"
         "# TODO: \"fs@\" here is temporary because we haven't implemented namespace lookup yet\n"
         "fs@create $what\n";
-    Zen::ConcreteShellScriptParser parser;
+    Zen::ConcreteShellParser parser;
 
     std::unique_ptr<Zen::Command> command { parser.buildCommandInterface(cmdDescription) };
 
@@ -80,7 +80,7 @@ TEST(Command, getCommandInterface_forCommandEcho_returnsCommandPtr)
 {
     std::string cmdDescription = "SYNTAX\n"
         "echo $what\n";
-    Zen::ConcreteShellScriptParser parser;
+    Zen::ConcreteShellParser parser;
 
     std::unique_ptr<Zen::Command> command { parser.buildCommandInterface(cmdDescription) };
 
