@@ -35,10 +35,10 @@ using ::testing::_;
     ASSERT_NE(cmd, nullptr); ASSERT_EQ(cmdName, cmd->name()); ASSERT_EQ(cmdArgs, cmd->arguments()); \
 }
 
-Zen::CommandParserImpl createParser(const std::string& msg,
+Zen::ConcreteCommandIterator createParser(const std::string& msg,
                                     std::shared_ptr<Zen::CommandInterface> cif = std::make_shared<Zen::ConcreteCommandInterface>())
 {
-    Zen::CommandParserImpl parser {cif};
+    Zen::ConcreteCommandIterator parser {cif};
     parser.setScriptContent(msg);
 
     return parser;

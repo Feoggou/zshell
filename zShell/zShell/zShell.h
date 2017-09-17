@@ -27,12 +27,12 @@ namespace Zen
     class ZShell final: public Shell
 	{
     public:
-        explicit ZShell(CommandParser& parser);
+        explicit ZShell(CommandIterator& iter);
 
         int execute(const std::string& scriptContent, std::string& stdOutContent) override;
         void outputToStdout(const std::string& message) const override;
 
     private:
-        CommandParser& cmdParser;
+        CommandIterator& iterator;
 	};
 }

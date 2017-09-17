@@ -20,17 +20,17 @@
 #include <iostream>
 
 
-Zen::ZShell::ZShell(CommandParser& parser)
-    : cmdParser(parser)
+Zen::ZShell::ZShell(CommandIterator& iter)
+    : iterator(iter)
 {}
 
 int Zen::ZShell::execute(const std::string& scriptContent, std::string& stdOutContent)
 {
     int error = 0;
 
-    cmdParser.setScriptContent(scriptContent);
+    iterator.setScriptContent(scriptContent);
 
-    while (std::unique_ptr<Command> cmd = cmdParser.readNext())
+    while (std::unique_ptr<Command> cmd = iterator.readNext())
     {
         error = cmd->execute(stdOutContent);
 

@@ -48,7 +48,7 @@ public:
     MOCK_METHOD1(readAll, std::string(const std::string& fileName));
 };
 
-class MockParser: public Zen::CommandParser
+class MockIterator: public Zen::CommandIterator
 {
 public:
     void setScriptContent(const std::string&) override {}
@@ -68,8 +68,8 @@ public:
 class ZShellTest: public ::testing::Test
 {
 protected:
-    MockParser parser;
-    Zen::ZShell shell { parser };
+    MockIterator iter;
+    Zen::ZShell shell { iter };
     std::string stdOutContent;
 };
 
@@ -97,7 +97,7 @@ TEST_F(ZShellTest, executeEcho_callsParser_executesCommandEcho)
 
     MockCommand& echoCmd = *echoCmdPtr;
 
-    EXPECT_CALL(parser, readNext())    //TODO: readNext()
+    EXPECT_CALL(iter, readNext())    //TODO: readNext()
             .WillOnce(Return(ByMove(std::move(echoCmdPtr))))
             .WillOnce(Return(ByMove(nullptr)));
 
@@ -119,7 +119,7 @@ TEST_F(ZShellTest, when_haveTwoCommands_callReadNextCommand_thenExecuteEach)
     echoCmdPtr->setArguments("exiting...");
     exitCmdPtr->setArguments("-5");
 
-    EXPECT_CALL(parser, readNext())
+    EXPECT_CALL(iter, readNext())
             .WillOnce(Return(ByMove(std::move(echoCmdPtr))))
             .WillOnce(Return(ByMove(std::move(exitCmdPtr))))
             .WillOnce(Return(ByMove(nullptr)));
@@ -138,7 +138,7 @@ TEST_F(ZShellTest, when_firstCommandFails_othersAreNotExecuted)
 
     failingCmdPtr->setArguments("##??<error>");
 
-    EXPECT_CALL(parser, readNext())
+    EXPECT_CALL(iter, readNext())
             .Times(1)
             .WillOnce(Return(ByMove(std::move(failingCmdPtr))));
 

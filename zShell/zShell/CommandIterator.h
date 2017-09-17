@@ -16,10 +16,10 @@ class Command;
  * Collaborators:
  *      CommandInterface: In order to extract Command object
  */
-class CommandParser
+class CommandIterator
 {
 public:
-    virtual ~CommandParser() = default;
+    virtual ~CommandIterator() = default;
 
     virtual void setScriptContent(const std::string&) = 0;
     virtual std::unique_ptr<Command> readNext() = 0;

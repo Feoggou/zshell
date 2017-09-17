@@ -12,10 +12,10 @@ class CommandInterface;
 
 
 //TODO: Consider changing CommandParserImpl<MockCommandInterface> with CommandParserImpl<TCommandInterface>
-class CommandParserImpl final : public CommandParser
+class ConcreteCommandIterator final : public CommandIterator
 {
 public:
-    explicit CommandParserImpl(std::shared_ptr<CommandInterface> cif = nullptr);
+    explicit ConcreteCommandIterator(std::shared_ptr<CommandInterface> cif = nullptr);
 
     void setScriptContent(const std::string& content) override { scriptContent = content; }
     std::unique_ptr<Command> readNext() override;

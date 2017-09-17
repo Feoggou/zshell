@@ -27,8 +27,8 @@ int main(int argc, tchar* argv[])
 {
     if (argc == 3 && std::string(argv[1]) == "-s")
     {
-        Zen::CommandParserImpl parser;
-        Zen::ZShell shell {parser};
+        Zen::ConcreteCommandIterator iter;
+        Zen::ZShell shell {iter};
 
         try {
             return shell.runScript(argv[2]);

@@ -7,7 +7,7 @@
 #include "CreateCommand.h"
 
 
-Zen::CommandParserImpl::CommandParserImpl(std::shared_ptr<CommandInterface> cif_)
+Zen::ConcreteCommandIterator::ConcreteCommandIterator(std::shared_ptr<CommandInterface> cif_)
     : cif { cif_ }
 {
     if (!cif)
@@ -16,7 +16,7 @@ Zen::CommandParserImpl::CommandParserImpl(std::shared_ptr<CommandInterface> cif_
     }
 }
 
-std::unique_ptr<Zen::Command> Zen::CommandParserImpl::readNext()
+std::unique_ptr<Zen::Command> Zen::ConcreteCommandIterator::readNext()
 {
     if (scriptContent.empty())
         return nullptr;
