@@ -15,7 +15,7 @@
 */
 
 #include "zShell/zShell.h"
-#include "zShell/ConcreteCommandInterface.h"
+#include "zShell/ConcreteUcifParser.h"
 #include "zShell/CreateCommand.h"
 
 #include "zLib/TextFile.h"

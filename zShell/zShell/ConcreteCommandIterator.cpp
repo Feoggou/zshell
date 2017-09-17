@@ -1,6 +1,6 @@
 #include "ConcreteCommandIterator.h"
 
-#include "ConcreteCommandInterface.h"
+#include "ConcreteUcifParser.h"
 
 #include "EchoCommand.h"
 #include "ExitCommand.h"

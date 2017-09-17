@@ -19,7 +19,7 @@
 #include "zShell/Command.h"
 #include "zShell/CreateCommand.h"
 #include "zShell/ConcreteCommandIterator.h"
-#include "zShell/ConcreteCommandInterface.h"
+#include "zShell/ConcreteUcifParser.h"
 
 #include "gmock/gmock.h"
 
