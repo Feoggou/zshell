@@ -19,7 +19,7 @@
 #include "Shell.h"
 #include "zLib/zLib.h"
 
-#include "CommandParser.h"
+#include "CommandIterator.h"
 
 
 namespace Zen

@@ -15,7 +15,7 @@
 */
 
 #include "zShell/zShell.h"
-#include "zShell/ConcreteCommandParser.h"
+#include "zShell/ConcreteCommandIterator.h"
 
 #include <iostream>
 
