@@ -17,7 +17,7 @@ project (zShell VERSION 0.0.0.0)
 # TODO: rename console project to "zshell" and the library to "libzShell"
 InitLib()
 
-list(APPEND G_INCLUDE_DIRS "${CMAKE_SOURCE_DIR}/zLib" "${CMAKE_SOURCE_DIR}/modules" "${CMAKE_SOURCE_DIR}/modules/fs")
+list(APPEND G_INCLUDE_DIRS "${CMAKE_SOURCE_DIR}/zLib" "${CMAKE_SOURCE_DIR}/modules" "${CMAKE_SOURCE_DIR}/modules/fs" "${CMAKE_SOURCE_DIR}/modules/con")
 list(APPEND G_LINK_TARGETS zLib fs)
 
 configure_file("${CMAKE_CURRENT_SOURCE_DIR}/Config.h.in" "${CMAKE_BINARY_DIR}/Generated/Config.h")

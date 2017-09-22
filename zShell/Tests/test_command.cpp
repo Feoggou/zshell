@@ -16,8 +16,9 @@
 
 #include "zShell/zShell.h"
 
-#include "zShell/EchoCommand.h"
 #include "zShell/ExitCommand.h"
+
+#include "con/EchoCommand.h"
 
 #include "gmock/gmock.h"
 
