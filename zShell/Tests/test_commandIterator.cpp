@@ -16,10 +16,10 @@
 
 #include "zShell/zShell.h"
 
-#include "zShell/Command.h"
-#include "zShell/CreateCommand.h"
 #include "zShell/ConcreteCommandIterator.h"
 #include "zShell/ConcreteShellParser.h"
+
+#include "fs/CreateCommand.h"
 
 #include "gmock/gmock.h"
 

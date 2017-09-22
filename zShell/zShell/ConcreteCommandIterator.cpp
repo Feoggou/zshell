@@ -2,9 +2,7 @@
 
 #include "ConcreteShellParser.h"
 
-#include "EchoCommand.h"
-#include "ExitCommand.h"
-#include "CreateCommand.h"
+#include "Command.h"
 
 
 Zen::ConcreteCommandIterator::ConcreteCommandIterator(std::shared_ptr<ShellParser> parser_)

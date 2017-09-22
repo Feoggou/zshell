@@ -14,7 +14,7 @@
 
 InitExe()
 
-list(APPEND G_INCLUDE_DIRS "${CMAKE_SOURCE_DIR}/zShell" "${CMAKE_SOURCE_DIR}/zLib")
-list(APPEND G_LINK_TARGETS zShell zLib)
+list(APPEND G_INCLUDE_DIRS "${CMAKE_SOURCE_DIR}/zShell" "${CMAKE_SOURCE_DIR}/modules" "${CMAKE_SOURCE_DIR}/modules/fs" "${CMAKE_SOURCE_DIR}/zLib")
+list(APPEND G_LINK_TARGETS zShell fs zLib)
 
 CreateTests(zShell)

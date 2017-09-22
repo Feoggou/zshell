@@ -16,9 +16,10 @@
 
 #include "zShell/zShell.h"
 #include "zShell/ConcreteShellParser.h"
-#include "zShell/CreateCommand.h"
 
 #include "zLib/TextFile.h"
+
+#include "fs/CreateCommand.h"
 
 #include "Config.h"
 

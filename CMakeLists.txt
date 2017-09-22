@@ -71,7 +71,8 @@ if ("${PROJ_LIB_TYPES}" STREQUAL "STATIC")
 endif()
 
 add_subdirectory(zLib)
-add_subdirectory(zShell)
 add_subdirectory(modules)
+add_subdirectory(zShell)
 
 # include(CTest)
+

@@ -15,10 +15,9 @@
 */
 
 #include "zShell/zShell.h"
-
-#include "zShell/Command.h"
 #include "zShell/ConcreteCommandIterator.h"
 
+#include "Command.h"
 #include "zLib/TextFile.h"
 
 #include "gmock/gmock.h"
