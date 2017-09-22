@@ -72,5 +72,6 @@ endif()
 
 add_subdirectory(zLib)
 add_subdirectory(zShell)
+add_subdirectory(modules)
 
 # include(CTest)
