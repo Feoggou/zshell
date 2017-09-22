@@ -4,8 +4,8 @@
 
 #include "zLib/ConcreteTextFile.h"
 
-#include "fs/CreateCommand.h"
-#include "con/EchoCommand.h"
+#include "fs/Create.h"
+#include "con/Echo.h"
 
 #include "Config.h"
 
