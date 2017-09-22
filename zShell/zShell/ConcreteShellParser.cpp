@@ -46,6 +46,7 @@ std::string Zen::ConcreteShellParser::readCommandName(const std::string &text) c
 }
 
 // TODO: MUST refactor / rewrite this
+// TODO: It shouldn't belong in this class
 std::string Zen::ConcreteShellParser::getCommandFile(const std::string& commandName) const
 {
     //TODO: what if builtin command such as 'echo' (atm)?
@@ -60,6 +61,7 @@ std::string Zen::ConcreteShellParser::getCommandFile(const std::string& commandN
 }
 
 // TODO: MUST rewrite. This is a terribly simplified functionality.
+// TODO: I don't think it should belong in this class
 Zen::Command* Zen::ConcreteShellParser::buildCommandInterface(const std::string& content) const
 {
     bool cmdIsCreate = true;
