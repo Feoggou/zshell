@@ -20,7 +20,7 @@
 #ifdef ZLIB_EXPORTS
 #ifdef WIN32
 #define ZLIB_API __declspec(dllexport)
-#elif defined (__linux__)
+#elif defined (__linux__) || defined(__APPLE__)
 #define ZLIB_API __attribute__ ((visibility ("default")))
 #endif //WIN32
 #else
@@ -50,8 +50,8 @@ namespace std
 typedef wchar_t tchar;
 #define T(x)    L##x
 
-#elif defined(__linux__)
-#define OS(X) Linux##X
+#elif defined(__linux__) || defined(__APPLE__)
+#define OS(X) Unix##X
 namespace std
 {
     typedef string  tstring;
