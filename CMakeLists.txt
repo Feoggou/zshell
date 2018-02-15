@@ -57,8 +57,9 @@ endif()
 set(GMOCK_LIB_DIR "${CMAKE_BINARY_DIR}/bin")
 set(GTEST_LIB_DIR "${CMAKE_BINARY_DIR}/bin")
 
-set(BOOST_INCLUDE_DIR "${CMAKE_HOME_DIRECTORY}/../boost_1_62/include")
-set(BOOST_LIB_DIR "${CMAKE_HOME_DIRECTORY}/../boost_1_62/lib")
+set(boost_dir "${CMAKE_HOME_DIRECTORY}/../boost_1_62")
+set(BOOST_INCLUDE_DIR "${boost_dir}/include")
+set(BOOST_LIB_DIR "${boost_dir}/lib")
 
 set(G_BOOST_LIBRARIES "boost_filesystem" "boost_system")
 
