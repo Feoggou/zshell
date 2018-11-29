@@ -51,22 +51,14 @@ set(CMAKE_LIBRARY_OUTPUT_DIRECTORY    ${CMAKE_BINARY_DIR}/bin)
 
 if("${CMAKE_CXX_COMPILER_ID}" STREQUAL "Clang" OR "${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU" OR
    "${CMAKE_CXX_COMPILER_ID}" STREQUAL "AppleClang")
-  set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} --std=c++14 -fvisibility=hidden")
+  set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} --std=c++17 -fvisibility=hidden -lstdc++fs")
 endif()
 
 set(GMOCK_LIB_DIR "${CMAKE_BINARY_DIR}/bin")
 set(GTEST_LIB_DIR "${CMAKE_BINARY_DIR}/bin")
 
-set(boost_dir "${CMAKE_HOME_DIRECTORY}/../boost_1_62")
-set(BOOST_INCLUDE_DIR "${boost_dir}/include")
-set(BOOST_LIB_DIR "${boost_dir}/lib")
-
-set(G_BOOST_LIBRARIES "boost_filesystem" "boost_system")
-
 message(STATUS "GMOCK_LIB_DIR=${GMOCK_LIB_DIR}")
 message(STATUS "GTEST_LIB_DIR=${GTEST_LIB_DIR}")
-message(STATUS "BOOST_INCLUDE_DIR=${BOOST_INCLUDE_DIR}")
-message(STATUS "BOOST_LIB_DIR=${BOOST_LIB_DIR}")
 
 if ("${PROJ_LIB_TYPES}" STREQUAL "STATIC")
     add_subdirectory(gtest-1.8)

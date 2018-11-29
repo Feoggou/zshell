@@ -1,14 +1,13 @@
 #include "ConcreteTextFile.h"
 
-#include <boost/filesystem.hpp>
-
 #include <fstream>
+#include <filesystem>
 
 std::string Zen::ConcreteTextFile::readAll(const std::string& filePath)
 {
     std::ifstream stream(filePath);
 
-    if (!boost::filesystem::exists(filePath)) {
+    if (!std::filesystem::exists(filePath)) {
         std::string errorMsg = "File '" + filePath + "' does not exist";
         throw std::runtime_error(errorMsg);
     }
